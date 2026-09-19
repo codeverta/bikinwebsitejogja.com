@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { JsonLd } from "./components";
 import { site } from "./site-data";
 import projectData from "../projects.json";
 import { HomeHeroCarousel } from "./hero-carousel";
 import { createMetadata, localAreas } from "./seo";
 
 export const metadata: Metadata = createMetadata({
-  title: "Jasa Pembuatan Website Jogja untuk Bisnis Lokal",
+  title: "Bikin Website Jogja | Jasa Pembuatan Website untuk Bisnis Lokal",
   description:
     "Jasa bikin website profesional untuk UMKM dan bisnis di Kota Jogja, Sleman, Bantul, Kulon Progo, dan Gunungkidul. Konsultasi gratis via WhatsApp.",
   path: "/",
   keywords: [
+    "bikin website jogja",
+    "jasa pembuatan website jogja",
     "web design Jogja",
     "website bisnis lokal Yogyakarta",
     "jasa website murah Jogja",
-    "developer website Jogja",
   ],
 });
 
@@ -59,65 +59,6 @@ const process = [
 export default function Home() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": ["ProfessionalService", "LocalBusiness"],
-              "@id": `${site.url}/#business`,
-              name: site.name,
-              legalName: site.company,
-              url: site.url,
-              logo: `${site.url}/assets/logo-zenit.png`,
-              image: `${site.url}/og-image.png`,
-              telephone: site.phone,
-              email: site.email,
-              priceRange: "Rp1.500.000–Rp6.500.000+",
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Sleman",
-                addressRegion: "Daerah Istimewa Yogyakarta",
-                addressCountry: "ID",
-              },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: site.latitude,
-                longitude: site.longitude,
-              },
-              hasMap: site.mapUrl,
-              areaServed: localAreas.map((area) => ({
-                "@type": area === "Kota Yogyakarta" ? "City" : "AdministrativeArea",
-                name: area,
-              })),
-              contactPoint: {
-                "@type": "ContactPoint",
-                telephone: site.phone,
-                contactType: "sales",
-                areaServed: "ID",
-                availableLanguage: ["Indonesian"],
-              },
-              knowsAbout: [
-                "Pembuatan website",
-                "Web design",
-                "Local SEO",
-                "Landing page",
-                "Toko online",
-                "Sistem informasi",
-              ],
-            },
-            {
-              "@type": "WebSite",
-              "@id": `${site.url}/#website`,
-              url: site.url,
-              name: site.name,
-              inLanguage: "id-ID",
-              publisher: { "@id": `${site.url}/#business` },
-            },
-          ],
-        }}
-      />
-
       <section className="hero-shell">
         <div className="hero-glow hero-glow-one" />
         <div className="hero-glow hero-glow-two" />

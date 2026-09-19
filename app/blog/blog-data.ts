@@ -566,6 +566,224 @@ Ketidakkonsistenan data nomor telepon atau alamat dapat membingungkan calon pela
     ],
     cta: "Website dan Google Business Profile yang sinkron membuat calon pelanggan lebih yakin sebelum menghubungi Anda.",
   },
+  {
+    slug: "panduan-membuat-website-umkm-jogja-dari-nol",
+    title: "Panduan Membuat Website UMKM Jogja dari Nol Sampai Online",
+    excerpt:
+      "Langkah demi langkah membuat website untuk usaha kecil di Jogja: tentukan tujuan, siapkan materi, pilih struktur, sampai website tayang dan siap dibagikan.",
+    category: "Website UMKM",
+    publishedAt: "2026-09-14",
+    updatedAt: "2026-09-14",
+    readingTime: "9 menit",
+    keyword: "cara membuat website umkm jogja",
+    metaTitle: "Panduan Membuat Website UMKM Jogja dari Nol",
+    metaDescription:
+      "Panduan lengkap membuat website UMKM di Jogja dari nol: tujuan, materi, struktur halaman, hingga website online siap dibagikan ke pelanggan.",
+    tags: ["Website UMKM", "Panduan", "Bisnis Jogja"],
+    intro:
+      "Banyak pemilik usaha di Jogja sudah punya Instagram dan WhatsApp, tetapi belum punya website. Sebenarnya membuat website tidak sesulit yang dibayangkan. Yang penting Anda tahu urutan langkahnya, sehingga hasilnya rapi dan tidak berhenti di tengah jalan.",
+    contentMarkdown: `Banyak pemilik usaha di Jogja sudah punya Instagram dan WhatsApp, tetapi belum punya website. Sebenarnya membuat website tidak sesulit yang dibayangkan. Yang penting Anda tahu urutan langkahnya.
+
+## 1. Tentukan satu tujuan utama
+Sebelum bicara desain, tentukan dulu website ini untuk apa. Apakah untuk membuat calon pelanggan percaya, menjelaskan layanan, atau menerima pesanan? Satu tujuan utama membuat keputusan berikutnya jadi jauh lebih mudah.
+
+## 2. Kumpulkan materi yang sudah ada
+Anda tidak perlu menulis semuanya dari nol. Kumpulkan dulu foto tempat usaha, foto produk, daftar layanan, harga, alamat, jam buka, dan testimoni pelanggan. Materi ini yang nanti disusun menjadi halaman-halaman website.
+
+## 3. Tentukan halaman yang dibutuhkan
+Untuk UMKM, biasanya cukup beberapa halaman inti: beranda, tentang usaha, layanan atau produk, galeri, dan kontak. Website yang fokus justru lebih efektif daripada website dengan puluhan halaman yang jarang dibuka.
+
+## 4. Siapkan alamat yang mudah diingat
+Domain (nama website) sebaiknya singkat, mudah diingat, dan sesuai nama usaha. Untuk usaha lokal, menambahkan nama kota bisa membantu mengenalkan area layanan Anda.
+
+## 5. Pastikan nyaman dibuka di HP
+Lebih dari separuh pengunjung membuka website dari HP. Pastikan tombol WhatsApp mudah ditemukan, teks tidak terlalu kecil, dan halaman cepat dibuka.
+
+## 6. Sambungkan ke WhatsApp dan Google Maps
+Website yang baik selalu punya jalan menuju aksi. Tombol WhatsApp mempermudah calon pelanggan bertanya, sedangkan peta membantu mereka menemukan lokasi Anda.
+
+## 7. Bagikan dan rawat
+Setelah tayang, pasang alamat website di bio Instagram, kartu nama, dan Google Business Profile. Perbarui kontennya secara berkala agar tetap relevan.`,
+    sections: [
+      {
+        heading: "Mulai dari tujuan dan materi",
+        body: [
+          "Tentukan satu tujuan utama website, lalu kumpulkan materi yang sudah Anda miliki seperti foto, daftar layanan, dan testimoni.",
+          "Dengan materi yang siap, proses pembuatan website menjadi lebih cepat dan hasilnya lebih rapi.",
+        ],
+      },
+      {
+        heading: "Halaman inti dan alamat website",
+        body: [
+          "Untuk UMKM, beberapa halaman inti sudah cukup: beranda, tentang, layanan, galeri, dan kontak.",
+          "Pilih domain yang singkat, mudah diingat, dan sesuai nama usaha Anda.",
+        ],
+      },
+      {
+        heading: "Siap dipakai di HP dan mudah dihubungi",
+        body: [
+          "Pastikan tampilan nyaman di HP, tombol WhatsApp jelas, dan peta lokasi tersedia.",
+          "Setelah tayang, sebarkan alamat website ke seluruh kanal yang Anda miliki.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Apakah UMKM perlu website kalau sudah punya Instagram?",
+        answer:
+          "Perlu, karena keduanya berbeda fungsi. Instagram bagus untuk menjangkau, sementara website membuat usaha Anda terlihat kredibel dan mudah ditemukan di Google.",
+      },
+      {
+        question: "Berapa lama membuat website UMKM?",
+        answer:
+          "Umumnya 7-14 hari kerja untuk website sederhana, tergantung kesiapan materi dan jumlah halaman.",
+      },
+      {
+        question: "Apakah saya perlu bisa coding?",
+        answer:
+          "Tidak. Anda cukup menyiapkan materi dan tujuan. Bagian teknisnya bisa dikerjakan oleh penyedia jasa website.",
+      },
+    ],
+    cta: "Butuh bantuan menyusun website untuk usaha Anda di Jogja? Kirim kebutuhan Anda via WhatsApp, kami bantu dari struktur sampai online.",
+  },
+  {
+    slug: "memilih-domain-dan-hosting-untuk-bisnis-jogja",
+    title: "Cara Memilih Domain dan Hosting untuk Bisnis di Jogja",
+    excerpt:
+      "Bingung membedakan domain dan hosting? Simak pengertian, cara memilih, dan kisaran biaya yang wajar untuk bisnis lokal di Yogyakarta.",
+    category: "Tips Teknis",
+    publishedAt: "2026-09-12",
+    updatedAt: "2026-09-12",
+    readingTime: "6 menit",
+    keyword: "domain dan hosting untuk bisnis jogja",
+    metaTitle: "Cara Memilih Domain dan Hosting untuk Bisnis Jogja",
+    metaDescription:
+      "Panduan memilih domain dan hosting untuk bisnis di Jogja: pengertian, tips memilih, dan kisaran biaya yang wajar untuk website usaha lokal.",
+    tags: ["Domain", "Hosting", "Tips Teknis"],
+    intro:
+      "Dua istilah ini sering membuat pemilik usaha bingung. Padahal keduanya sederhana: domain adalah alamat website, sedangkan hosting adalah tempat menyimpan isi website. Berikut cara memilihnya dengan tenang.",
+    contentMarkdown: `Dua istilah ini sering membuat pemilik usaha bingung. Padahal keduanya sederhana.
+
+## Domain adalah alamat, hosting adalah rumahnya
+Domain itu alamat website Anda, misalnya namausaha.com. Hosting adalah tempat menyimpan seluruh file, foto, dan data website agar bisa diakses kapan saja. Anda butuh keduanya.
+
+## Tips memilih domain
+Pilih nama yang singkat, mudah diucapkan, dan sesuai nama usaha. Akhiran .com paling umum, tetapi .id juga bagus untuk memperkuat identitas lokal.
+
+## Tips memilih hosting
+Untuk website UMKM, hosting yang cepat dan stabil sudah cukup. Perhatikan kecepatan akses dari Indonesia, layanan dukungan, serta kemudahan pemasangan sertifikat keamanan (SSL).
+
+## Berapa biaya yang wajar?
+Domain biasanya berkisar ratusan ribu rupiah per tahun, sedangkan hosting untuk kebutuhan UMKM umumnya ratusan ribu hingga sekitar satu juta rupiah per tahun. Banyak paket jasa website sudah mencakup keduanya untuk tahun pertama.
+
+## Kenapa sertifikat SSL penting?
+SSL membuat alamat website Anda memakai awalan https dan menampilkan ikon gembok. Selain lebih aman, situs dengan SSL juga lebih dipercaya pengunjung dan disukai mesin pencari.`,
+    sections: [
+      {
+        heading: "Domain vs hosting",
+        body: [
+          "Domain adalah alamat website, sedangkan hosting adalah tempat menyimpan seluruh isi website.",
+          "Keduanya saling melengkapi dan dibutuhkan agar website bisa diakses.",
+        ],
+      },
+      {
+        heading: "Tips memilih",
+        body: [
+          "Pilih domain yang singkat, mudah diingat, dan sesuai nama usaha.",
+          "Pilih hosting yang cepat, stabil, dan memberi dukungan pemasangan SSL.",
+        ],
+      },
+      {
+        heading: "Kisaran biaya",
+        body: [
+          "Domain dan hosting untuk UMKM umumnya masih terjangkau per tahun.",
+          "Banyak paket jasa website sudah mencakup keduanya untuk tahun pertama.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Apakah domain dan hosting harus dari penyedia yang sama?",
+        answer:
+          "Tidak harus. Yang penting keduanya saling terhubung dengan benar, dan Anda memegang akses penuh ke keduanya.",
+      },
+      {
+        question: "Apakah nama website bisa diganti nanti?",
+        answer:
+          "Bisa, tetapi sebaiknya dihindari setelah website dikenal. Mengganti domain bisa memengaruhi hasil pencarian dan tautan yang sudah tersebar.",
+      },
+    ],
+    cta: "Belum yakin memilih domain dan hosting untuk usaha Anda? Tanyakan lewat WhatsApp, kami bantu pilih yang sesuai kebutuhan.",
+  },
+  {
+    slug: "website-untuk-sekolah-klinik-dan-instansi-jogja",
+    title: "Website untuk Sekolah, Klinik, dan Instansi di Jogja: Apa Isinya?",
+    excerpt:
+      "Sekolah, klinik, yayasan, dan instansi di Jogja juga butuh website resmi. Simak isi halaman yang perlu ada agar informasi mudah diakses publik.",
+    category: "Website Instansi",
+    publishedAt: "2026-09-10",
+    updatedAt: "2026-09-10",
+    readingTime: "6 menit",
+    keyword: "website sekolah dan instansi jogja",
+    metaTitle: "Website Sekolah, Klinik & Instansi Jogja",
+    metaDescription:
+      "Panduan isi website untuk sekolah, klinik, yayasan, dan instansi di Jogja: profil, layanan, pengumuman, dan kontak resmi yang mudah diakses.",
+    tags: ["Website Instansi", "Sekolah", "Klinik"],
+    intro:
+      "Bukan hanya usaha dagang yang butuh website. Sekolah, klinik, yayasan, dan instansi di Jogja juga perlu profil online resmi agar informasi mudah diakses dan kepercayaan publik terjaga.",
+    contentMarkdown: `Bukan hanya usaha dagang yang butuh website. Sekolah, klinik, yayasan, dan instansi juga perlu profil online resmi.
+
+## Profil lembaga yang jelas
+Website sebaiknya menjelaskan siapa lembaga ini, berdiri sejak kapan, apa visi dan misinya, serta siapa pengurus atau penanggung jawabnya. Informasi ini membangun kepercayaan publik.
+
+## Halaman layanan atau program
+Sekolah bisa menampilkan program pendidikan, klinik menampilkan jenis layanan dan jadwal dokter, sedangkan yayasan menampilkan program sosial yang dijalankan.
+
+## Pengumuman dan informasi publik
+Halaman atau bagian pengumuman memudahkan menyampaikan jadwal, agenda, dan informasi penting tanpa harus mengirim satu per satu lewat pesan.
+
+## Kontak dan lokasi resmi
+Sertakan alamat, peta, nomor telepon, jam layanan, dan email resmi. Ini membantu publik menghubungi lembaga Anda dengan tepat dan cepat.
+
+## Galeri kegiatan
+Foto kegiatan atau fasilitas membuat lembaga terlihat hidup dan aktif, sekaligus menjadi bukti nyata di mata publik maupun orang tua siswa.`,
+    sections: [
+      {
+        heading: "Profil dan layanan",
+        body: [
+          "Sekolah, klinik, dan instansi perlu halaman profil yang menjelaskan identitas lembaga secara singkat dan jelas.",
+          "Halaman layanan atau program membantu publik memahami apa yang ditawarkan.",
+        ],
+      },
+      {
+        heading: "Informasi dan kontak resmi",
+        body: [
+          "Sediakan bagian pengumuman agar informasi penting mudah diakses.",
+          "Cantumkan kontak, peta, dan jam layanan agar publik bisa menghubungi dengan tepat.",
+        ],
+      },
+      {
+        heading: "Galeri kegiatan",
+        body: [
+          "Foto kegiatan membuat lembaga terlihat aktif dan terpercaya.",
+          "Galeri juga bisa menjadi dokumentasi yang berguna untuk berbagai keperluan.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Apakah website instansi harus besar?",
+        answer:
+          "Tidak. Website resmi yang sederhana tetapi informatif sudah cukup untuk sekolah, klinik, atau yayasan skala lokal.",
+      },
+      {
+        question: "Apakah bisa diperbarui sendiri oleh staf?",
+        answer:
+          "Bisa. Kami berikan akses admin dan panduan singkat agar staf dapat memperbarui pengumuman dan informasi tanpa bantuan teknis.",
+      },
+    ],
+    cta: "Lembaga Anda butuh website resmi di Jogja? Ceritakan kebutuhan dan struktur pengurusnya via WhatsApp, kami bantu susun halamannya.",
+  },
 ];
 
 export function getAllPosts() {

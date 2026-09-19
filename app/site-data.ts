@@ -1,7 +1,10 @@
 export const site = {
   name: "Bikin Website Jogja",
   company: "PT Zenit Technology Solution",
-  url: "https://bikinwebsitejogja.com",
+  // Canonical host = www (non-www 307-redirects to www at the edge).
+  // Canonical tags, sitemap, OG/Twitter URLs must all use this exact host
+  // to avoid "Duplicate without user-selected canonical" in Search Console.
+  url: "https://www.bikinwebsitejogja.com",
   phone: "+62 881-0116-92615",
   whatsapp: "https://wa.me/62881011692615",
   email: "contact@codeverta.com",

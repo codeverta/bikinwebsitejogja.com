@@ -73,3 +73,51 @@ export function LocalServiceJsonLd({name,description,path}:{name:string;descript
     }}/>
   </>;
 }
+
+export function FaqSection({items,title="Pertanyaan yang sering ditanya"}:{items:{question:string;answer:string}[];title?:string}) {
+  return (
+    <section className="section-light">
+      <JsonLd data={{
+        "@context":"https://schema.org",
+        "@type":"FAQPage",
+        mainEntity:items.map(({question,answer})=>({
+          "@type":"Question",
+          name:question,
+          acceptedAnswer:{"@type":"Answer",text:answer},
+        })),
+      }}/>
+      <div className="mx-auto max-w-3xl px-6 py-20 md:py-24">
+        <p className="section-kicker text-center">FAQ</p>
+        <h2 className="section-title mt-4 text-center">{title}</h2>
+        <div className="mt-12 grid gap-4">
+          {items.map(({question,answer})=>(
+            <details key={question} className="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors open:border-violet-400">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-slate-900">
+                {question}
+                <span className="shrink-0 text-xs text-slate-400 transition-transform group-open:rotate-180">▼</span>
+              </summary>
+              <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-7 text-slate-600">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CtaBand({title,body,label="Konsultasi via WhatsApp"}:{title:string;body:string;label?:string}) {
+  return (
+    <section className="cta-section">
+      <div className="cta-orb cta-orb-one" />
+      <div className="cta-orb cta-orb-two" />
+      <div className="relative mx-auto max-w-3xl px-6 py-20 text-center md:py-24">
+        <h2 className="text-balance text-3xl font-extrabold tracking-[-0.03em] text-white md:text-5xl">{title}</h2>
+        <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-violet-100">{body}</p>
+        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href={site.whatsapp} className="button-white h-14 px-8 text-base">{label} <span>→</span></Link>
+          <Link href="/harga-paket" className="button-ghost h-14 px-8 text-base">Lihat Paket Harga</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
