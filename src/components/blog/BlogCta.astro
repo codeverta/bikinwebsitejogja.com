@@ -1,0 +1,11 @@
+---
+import Button from "../Button.astro";
+import { site } from "@/lib/site-data";
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<aside class="rounded-lg bg-amber-100 p-6">
+  <h2 class="text-2xl font-bold text-stone-950">Butuh versi praktis untuk bisnis Anda?</h2>
+  <p class="mt-3 leading-7 text-stone-700">{text}</p>
+  <div class="mt-5"><Button href={site.whatsapp} label="Konsultasi via WhatsApp" variant="solid" /></div>
+</aside>

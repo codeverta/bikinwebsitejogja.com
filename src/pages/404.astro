@@ -1,0 +1,15 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHero from "@/components/PageHero.astro";
+import { createMetadata } from "@/lib/seo";
+
+const meta = createMetadata({
+  title: "Halaman tidak ditemukan",
+  description: "Halaman yang Anda cari tidak tersedia.",
+  path: "/404",
+  includeLocalKeywords: false,
+});
+---
+<Base {...meta}>
+  <PageHero eyebrow="404" title="Halaman tidak ditemukan." description="Alamat yang Anda buka tidak tersedia atau sudah dipindahkan. Silakan kembali ke beranda atau hubungi kami." primaryLabel="Hubungi via WhatsApp" />
+</Base>

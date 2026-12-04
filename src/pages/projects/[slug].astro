@@ -1,0 +1,404 @@
+---
+import "@/styles/home.css";
+import "@/styles/project.css";
+import fs from "node:fs";
+import path from "node:path";
+import Base from "@/layouts/Base.astro";
+import WhatsAppIcon from "@/components/WhatsAppIcon.astro";
+import { Image } from "astro:assets";
+import projectData from "@/data/projects.json";
+import { site } from "@/lib/site-data";
+import { createMetadata } from "@/lib/seo";
+
+export function getStaticPaths() {
+  const all = projectData.projects;
+  return all.map((project, i) => ({
+    params: { slug: project.product.id },
+    props: { project, next: all[(i + 1) % all.length].product },
+  }));
+}
+
+const { project, next } = Astro.props;
+const slug = Astro.params.slug;
+const { product, overview, features, workflow } = project;
+const techStack = project.techStack ?? [];
+const specs = project.specifications;
+
+const meta = createMetadata({
+  title: `${product.name} untuk Bisnis Jogja`,
+  description: `${product.description} Solusi dapat disesuaikan untuk bisnis di Yogyakarta.`,
+  path: `/projects/${slug}`,
+  image: product.image,
+  keywords: [`${product.name} Jogja`, `${product.category} Yogyakarta`, "aplikasi bisnis Jogja"],
+});
+
+/* The long description reads better as one large lead sentence plus body text. */
+const [, leadSentence = product.fullDescription, restDescription = ""] = product.fullDescription.match(/^(.+?[.!?])\s+(.*)$/s) ?? [];
+
+/* Display name without the parent-brand suffix; the full name stays in <title>. */
+const displayName = product.name.replace(/\s+by Codeverta$/i, "");
+
+/* ---------- Gallery: only images that actually exist in /public ---------- */
+const PUBLIC = path.resolve("public");
+const exists = (p: string) => p.startsWith("/assets/") && fs.existsSync(path.join(PUBLIC, p));
+const imageExt = /\.(png|jpe?g|webp)$/i;
+// Project folders that hold extra interface shots for projects whose cover lives in /assets/products.
+const extraFolders: Record<string, string> = {
+  "gym-management-system": "gym-management",
+  "ultra-trail-ticketing-system": "ticketing",
+  "e-commerce-platform": "e-commerce",
+  "enterprise-erp-system": "erp",
+  "warehouse-inventory-control": "warehouse",
+  "warehouse-management-system": "warehouse",
+  "e-learning-platform": "learning-management-system",
+};
+const titled = new Map<string, string>();
+for (const s of project.screenshots ?? []) if (exists(s.image)) titled.set(s.image, s.title);
+
+const folders = new Set<string>();
+for (const p of [product.image, ...(project.screenshots ?? []).map((s) => s.image)]) {
+  const dir = path.posix.dirname(p);
+  if (!["/assets/products", "/assets/images"].includes(dir)) folders.add(dir);
+}
+if (extraFolders[slug]) folders.add(`/assets/${extraFolders[slug]}`);
+
+const gallery: { src: string; title?: string }[] = [];
+const add = (src: string) => {
+  if (src !== product.image && exists(src) && !gallery.some((g) => g.src === src)) gallery.push({ src, title: titled.get(src) });
+};
+[...titled.keys()].forEach(add);
+(product.images ?? []).forEach(add);
+for (const dir of folders) {
+  const abs = path.join(PUBLIC, dir);
+  if (!fs.existsSync(abs)) continue;
+  fs.readdirSync(abs).filter((f) => imageExt.test(f)).sort().forEach((f) => add(`${dir}/${f}`));
+}
+const shots = gallery.slice(0, 10);
+
+/* ---------- Videos (YouTube, loaded only on click) ---------- */
+const videos = (product.videoUrls ?? [])
+  .map((u) => u.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1])
+  .filter((id): id is string => Boolean(id));
+
+const waHref = `${site.whatsapp}?text=${encodeURIComponent(`Halo, saya tertarik dengan ${displayName}. Bisa disesuaikan untuk usaha saya?`)}`;
+const facts = [
+  { label: "Status", value: product.status },
+  { label: "Lama pengembangan", value: product.duration },
+  { label: "Tim", value: product.teamSize },
+  { label: "Diperbarui", value: product.lastUpdated },
+].filter((f) => f.value && f.value !== "-");
+---
+<Base {...meta}>
+<div class="home pd">
+
+  <!-- ============ HERO ============ -->
+  <section class="pd-hero">
+    <div class="h-wrap pd-hero-grid">
+      <div class="pd-hero-copy">
+        <nav class="pd-crumbs" aria-label="Breadcrumb">
+          <a href="/projects">Project</a>
+          <span aria-hidden="true">/</span>
+          <span>{product.category}</span>
+        </nav>
+        <h1 class="pd-title">
+          {displayName.split(" ").map((w, i) => (
+            <span class="pd-word"><span style={`--i:${i}`}>{w}</span></span>
+          ))}
+        </h1>
+        <p class="pd-lede">{product.description}</p>
+        <div class="h-actions pd-actions">
+          <a class="btn btn-cyan magnetic" href={waHref} target="_blank" rel="noopener"><WhatsAppIcon /> Konsultasikan sistem ini</a>
+          {videos.length > 0 && <a class="btn btn-line" href="#demo">Tonton demo</a>}
+        </div>
+      </div>
+      <div class="pd-cover" data-tilt>
+        <div class="pd-cover-inner">
+          <Image src={product.image} alt={`${displayName} untuk bisnis di Jogja`} width={1080} height={1080} widths={[480, 720, 1080]} sizes="(max-width: 960px) 88vw, 42vw" quality={80} loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </div>
+    <dl class="h-wrap pd-facts">
+      {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+      <div class="pd-facts-tech"><dt>Teknologi</dt><dd>{product.technologies.map((t) => <span>{t}</span>)}</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="pd-overview">
+    <div class="h-wrap pd-overview-grid">
+      <div><p class="pd-big">{leadSentence}</p>{restDescription && <p class="pd-rest">{restDescription}</p>}</div>
+      {overview?.platformSupport?.items?.length ? (
+        <div class="pd-scope">
+          <h2>{overview.platformSupport.title}</h2>
+          <ul>{overview.platformSupport.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      ) : null}
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  {features?.length ? (
+    <section class="pd-features" aria-labelledby="features-title">
+      <div class="h-wrap">
+        <h2 id="features-title" class="h-title">Yang bisa Anda lakukan dengan sistem ini.</h2>
+        <div class="feat-grid">
+          {features.map((f) => (
+            <article class="feat">
+              <h3>{f.title}</h3>
+              <p>{f.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : null}
+
+  <!-- ============ GALLERY ============ -->
+  {shots.length > 0 && (
+    <section class="pd-gallery h-work" aria-labelledby="gallery-title">
+      <div class="h-wrap h-work-head">
+        <h2 id="gallery-title" class="h-title">Lihat tampilannya.</h2>
+        <p class="pd-gallery-note">Klik gambar untuk memperbesar.</p>
+      </div>
+      <div class="rail pd-rail" data-rail tabindex="0" aria-label="Tampilan sistem, geser ke samping">
+        {shots.map((s, i) => (
+          <button type="button" class="pd-shot" data-shot={i} data-full={s.src} aria-label={`Perbesar ${s.title ?? `tampilan ${i + 1}`}`}>
+            <span class="pd-shot-img"><Image src={s.src} alt={s.title ?? `Tampilan ${displayName} ${i + 1}`} width={1200} height={800} widths={[480, 800, 1200]} sizes="(max-width: 700px) 84vw, 44vw" quality={75} loading="lazy" draggable="false" /></span>
+            {s.title && <span class="rail-name">{s.title}</span>}
+          </button>
+        ))}
+      </div>
+      <span class="rail-cursor" data-rail-cursor aria-hidden="true">Geser</span>
+    </section>
+  )}
+
+  <!-- ============ WORKFLOW (a real sequence) ============ -->
+  {workflow?.steps?.length ? (
+    <section class="pd-flow" aria-labelledby="flow-title">
+      <div class="h-wrap">
+        <h2 id="flow-title" class="h-title">{workflow.title}</h2>
+        <ol class="flow" data-flow style={`--n:${workflow.steps.length}`}>
+          <span class="flow-line" aria-hidden="true"><span data-flow-fill></span></span>
+          {workflow.steps.map((s) => (
+            <li class="flow-step" data-flow-step>
+              <span class="flow-num">{s.step}</span>
+              <h3>{s.title}</h3>
+              <p>{s.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ) : null}
+
+  <!-- ============ VIDEOS ============ -->
+  {videos.length > 0 && (
+    <section class="pd-videos" id="demo" aria-labelledby="demo-title">
+      <div class="h-wrap">
+        <h2 id="demo-title" class="h-title">Demo sistem.</h2>
+        <div class="vids">
+          {videos.map((id, i) => (
+            <button type="button" class="vid" data-yt={id} aria-label={`Putar video demo ${i + 1}`}>
+              <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+              <span class="vid-play" aria-hidden="true"></span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ UNDER THE HOOD ============ -->
+  {(techStack.length > 0 || specs) && (
+    <section class="pd-tech" aria-labelledby="tech-title">
+      <div class="h-wrap">
+        <h2 id="tech-title" class="h-title">Di balik layar.</h2>
+        <div class="tech-grid">
+          {specs?.performanceMetrics?.metrics?.length ? (
+            <div class="tech-metrics">
+              {specs.performanceMetrics.metrics.map((m) => (
+                <div class="metric"><strong>{m.value}</strong><span>{m.label}</span></div>
+              ))}
+            </div>
+          ) : null}
+          {techStack.length > 0 && (
+            <dl class="tech-stack">
+              {techStack.flatMap((c) => c.technologies.map((t) => (
+                <div><dt><span>{c.category}</span>{t.name}</dt><dd>{t.description}</dd></div>
+              )))}
+            </dl>
+          )}
+          {specs?.securityFeatures?.items?.length ? (
+            <div class="tech-list">
+              <h3>{specs.securityFeatures.title}</h3>
+              <ul>{specs.securityFeatures.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
+          ) : null}
+          {specs?.systemRequirements ? (
+            <div class="tech-list">
+              <h3>{specs.systemRequirements.title}</h3>
+              <ul>{[...(specs.systemRequirements.server?.items ?? []), ...(specs.systemRequirements.client?.items ?? [])].map((it) => <li>{it}</li>)}</ul>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ BUSINESS GOAL ============ -->
+  {overview?.projectDescription?.paragraphs?.length ? (
+    <section class="pd-goal" aria-labelledby="goal-title">
+      <div class="h-wrap pd-goal-grid">
+        <h2 id="goal-title" class="h-title">{overview.projectDescription.title}</h2>
+        <div class="pd-goal-copy">{overview.projectDescription.paragraphs.map((p) => <p>{p}</p>)}</div>
+      </div>
+    </section>
+  ) : null}
+
+  <!-- ============ CTA ============ -->
+  <section class="h-final pd-final" aria-labelledby="pd-final-title">
+    <div class="h-wrap">
+      <h2 id="pd-final-title" class="h-final-type"><span>Mau yang</span><span>seperti ini?</span></h2>
+      <p class="h-final-copy">Sistem ini bisa disesuaikan dengan alur kerja usaha Anda di Jogja. Ceritakan kebutuhannya, kami bantu hitung estimasinya. Butuh website untuk usaha Anda? Lihat <a href="/layanan/company-profile" class="underline">jasa website company profile Jogja</a>, <a href="/layanan/toko-online" class="underline">website toko online</a>, atau <a href="/harga-paket" class="underline">paket harga</a>.</p>
+      <a class="btn btn-cyan btn-lg magnetic" href={waHref} target="_blank" rel="noopener"><WhatsAppIcon /> Konsultasikan lewat WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- ============ NEXT PROJECT ============ -->
+  <a class="pd-next" href={`/projects/${next.id}`}>
+    <span class="h-wrap pd-next-inner">
+      <span class="pd-next-label">Project berikutnya</span>
+      <span class="pd-next-name">{next.name.replace(/\s+by Codeverta$/i, "")}</span>
+    </span>
+    <span class="pd-next-img" aria-hidden="true"><Image src={next.image} alt="" width={480} height={480} widths={[320, 480]} sizes="320px" quality={70} loading="lazy" /></span>
+  </a>
+
+  <dialog class="lightbox" data-lightbox aria-label="Gambar diperbesar">
+    <button type="button" class="lightbox-close" data-close aria-label="Tutup">Tutup</button>
+    <button type="button" class="lightbox-nav prev" data-prev aria-label="Gambar sebelumnya"></button>
+    <figure><img alt="" data-lightbox-img /><figcaption data-lightbox-cap></figcaption></figure>
+    <button type="button" class="lightbox-nav next" data-next aria-label="Gambar berikutnya"></button>
+  </dialog>
+</div>
+</Base>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(pointer: fine)").matches;
+
+  requestAnimationFrame(() => document.querySelector(".pd-hero")?.classList.add("is-in"));
+
+  /* ---------- Cover tilts toward the pointer ---------- */
+  const tilt = document.querySelector<HTMLElement>("[data-tilt]");
+  if (tilt && fine && !reduce) {
+    const inner = tilt.querySelector<HTMLElement>(".pd-cover-inner")!;
+    tilt.addEventListener("pointermove", (e) => {
+      const r = tilt.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      inner.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(1.02)`;
+      inner.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
+      inner.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
+    });
+    tilt.addEventListener("pointerleave", () => { inner.style.transform = ""; });
+  }
+
+  /* ---------- Workflow line fills as steps come into view ---------- */
+  const flowSteps = [...document.querySelectorAll<HTMLElement>("[data-flow-step]")];
+  const fill = document.querySelector<HTMLElement>("[data-flow-fill]");
+  if (flowSteps.length) {
+    const seen = new Set<number>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const i = flowSteps.indexOf(e.target as HTMLElement);
+        seen.add(i);
+        (e.target as HTMLElement).classList.add("is-on");
+        if (fill) fill.style.setProperty("--p", String((Math.max(...seen) + 1) / flowSteps.length));
+      });
+    }, { rootMargin: "0px 0px -25% 0px", threshold: 0.6 });
+    flowSteps.forEach((s) => io.observe(s));
+  }
+
+  /* ---------- Gallery rail: drag + cursor bubble ---------- */
+  const rail = document.querySelector<HTMLElement>("[data-rail]");
+  const bubble = document.querySelector<HTMLElement>("[data-rail-cursor]");
+  let dragged = false;
+  if (rail) {
+    let down = false, startX = 0, startScroll = 0;
+    rail.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      down = true; dragged = false; startX = e.clientX; startScroll = rail.scrollLeft;
+      rail.classList.add("is-dragging");
+    });
+    window.addEventListener("pointerup", () => { down = false; rail.classList.remove("is-dragging"); });
+    rail.addEventListener("pointermove", (e) => {
+      if (bubble && fine) bubble.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) dragged = true;
+      rail.scrollLeft = startScroll - dx;
+    });
+    if (bubble && fine) {
+      rail.addEventListener("pointerenter", () => bubble.classList.add("is-on"));
+      rail.addEventListener("pointerleave", () => bubble.classList.remove("is-on"));
+      rail.addEventListener("pointerover", (e) => {
+        bubble.textContent = (e.target as HTMLElement).closest(".pd-shot") ? "Perbesar" : "Geser";
+      });
+    }
+  }
+
+  /* ---------- Lightbox ---------- */
+  const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox]");
+  const shots = [...document.querySelectorAll<HTMLButtonElement>("[data-shot]")];
+  if (dialog && shots.length) {
+    const img = dialog.querySelector<HTMLImageElement>("[data-lightbox-img]")!;
+    const cap = dialog.querySelector<HTMLElement>("[data-lightbox-cap]")!;
+    let at = 0;
+    const show = (i: number) => {
+      at = (i + shots.length) % shots.length;
+      const s = shots[at];
+      const thumb = s.querySelector("img")!;
+      img.src = thumb.currentSrc || thumb.src;
+      img.srcset = thumb.srcset;
+      img.sizes = "92vw";
+      img.alt = thumb.alt;
+      cap.textContent = `${at + 1} / ${shots.length}${s.querySelector(".rail-name") ? ` — ${s.querySelector(".rail-name")!.textContent}` : ""}`;
+    };
+    shots.forEach((s, i) => s.addEventListener("click", (e) => {
+      if (dragged) { e.preventDefault(); dragged = false; return; }
+      show(i); dialog.showModal();
+    }));
+    dialog.querySelector("[data-close]")!.addEventListener("click", () => dialog.close());
+    dialog.querySelector("[data-prev]")!.addEventListener("click", () => show(at - 1));
+    dialog.querySelector("[data-next]")!.addEventListener("click", () => show(at + 1));
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") show(at + 1);
+    });
+  }
+
+  /* ---------- YouTube: swap thumbnail for the player on click ---------- */
+  document.querySelectorAll<HTMLButtonElement>("[data-yt]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+      f.title = "Video demo";
+      f.allow = "autoplay; encrypted-media; picture-in-picture";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+
+  /* ---------- Magnetic buttons ---------- */
+  if (fine && !reduce) {
+    document.querySelectorAll<HTMLElement>(".magnetic").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.22}px, ${(e.clientY - (r.top + r.height / 2)) * 0.3}px)`;
+      });
+      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+    });
+  }
+</script>

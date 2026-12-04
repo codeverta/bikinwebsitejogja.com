@@ -1,0 +1,12 @@
+---
+import { Image } from "astro:assets";
+import { navigation } from "../lib/site-data";
+---
+<footer class="site-footer">
+  <div class="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+    <div><a href="/" class="flex items-center gap-3"><span class="brand-logo"><Image quality={75} src="/assets/logo-zenit.png" alt="Logo PT Zenit Technology Solution" width={72} height={72} densities={[1, 2]} loading="lazy" /></span><strong class="text-white">Bikin Website Jogja</strong></a><p class="mt-5 max-w-sm text-sm leading-7">Jasa pembuatan website untuk UMKM, profesional, dan bisnis lokal di Yogyakarta.</p><p class="mt-5 text-sm">Kota Jogja · Sleman · Bantul · Kulon Progo · Gunungkidul</p></div>
+    <div><p class="footer-heading text-sm font-bold">Jelajahi</p><div class="mt-5 grid gap-3 text-sm">{navigation.map((item) => <a href={item.href} class="footer-link">{item.label}</a>)}</div></div>
+    <div><p class="footer-heading text-sm font-bold">Informasi</p><div class="mt-5 grid gap-3 text-sm"><a href="/portofolio" class="footer-link">Portofolio</a><a href="/faq" class="footer-link">FAQ</a><a href="/kebijakan-privasi" class="footer-link">Kebijakan Privasi</a><a href="/syarat-ketentuan" class="footer-link">Syarat &amp; Ketentuan</a></div></div>
+  </div>
+  <div class="border-t border-white/10"><div class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 text-xs sm:flex-row sm:justify-between"><p>© {new Date().getFullYear()} Bikin Website Jogja.</p><p>Bagian dari <a href="https://codeverta.com" class="footer-link font-semibold" target="_blank" rel="noreferrer">PT Zenit Technology Solution</a></p></div></div>
+</footer>

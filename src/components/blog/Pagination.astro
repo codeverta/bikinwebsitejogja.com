@@ -1,0 +1,20 @@
+---
+interface Props { currentPage: number; totalPages: number }
+const { currentPage, totalPages } = Astro.props;
+const pageHref = (page: number) => (page === 1 ? "/blog" : `/blog/page/${page}`);
+const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+---
+<nav class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-stone-200 pt-6">
+  <div class="text-sm text-stone-600">Halaman {currentPage} dari {totalPages}</div>
+  <div class="flex flex-wrap gap-2">
+    {currentPage > 1 && (
+      <a href={pageHref(currentPage - 1)} class="rounded-md border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-100">Sebelumnya</a>
+    )}
+    {pages.map((page) => (
+      <a href={pageHref(page)} class={`rounded-md border px-4 py-2 text-sm font-semibold ${page === currentPage ? "border-emerald-700 bg-emerald-700 text-white" : "border-stone-300 text-stone-800 hover:bg-stone-100"}`}>{page}</a>
+    ))}
+    {currentPage < totalPages && (
+      <a href={pageHref(currentPage + 1)} class="rounded-md border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-100">Berikutnya</a>
+    )}
+  </div>
+</nav>

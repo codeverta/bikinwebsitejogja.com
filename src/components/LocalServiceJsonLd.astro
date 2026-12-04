@@ -1,0 +1,29 @@
+---
+import JsonLd from "./JsonLd.astro";
+import { site } from "../lib/site-data";
+import { localAreas } from "../lib/seo";
+interface Props { name: string; description: string; path: string }
+const { name, description, path } = Astro.props;
+const url = `${site.url}${path}`;
+---
+<JsonLd data={{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${url}/#service`,
+  name,
+  description,
+  url,
+  provider: { "@id": `${site.url}/#business` },
+  serviceType: name,
+  areaServed: localAreas.map((area) => ({ "@type": area === "Kota Yogyakarta" ? "City" : "AdministrativeArea", name: area })),
+  availableChannel: { "@type": "ServiceChannel", serviceUrl: url, servicePhone: site.phone },
+}} />
+<JsonLd data={{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Beranda", item: site.url },
+    { "@type": "ListItem", position: 2, name: "Layanan", item: `${site.url}/#layanan` },
+    { "@type": "ListItem", position: 3, name, item: url },
+  ],
+}} />

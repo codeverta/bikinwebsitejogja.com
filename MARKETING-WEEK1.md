@@ -6,7 +6,7 @@
 ## Ringkasan Situasi Saat Ini
 
 **Situs:** Jasa pembuatan website fokus UMKM di Yogyakarta & sekitarnya
-**Tech:** Next.js 16 (App Router), Tailwind CSS
+**Tech:** Astro 7 (static), Tailwind CSS
 **Status:** Semua halaman dari sitemap sudah ada (20 routes), homepage baru dibersihkan dari konten internal planning
 
 ### ✅ Yang Udah Bagus

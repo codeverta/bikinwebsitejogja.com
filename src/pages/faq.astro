@@ -1,0 +1,46 @@
+---
+import Base from "@/layouts/Base.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import PageHero from "@/components/PageHero.astro";
+import Section from "@/components/Section.astro";
+import { faqs } from "@/lib/site-data";
+import { createMetadata } from "@/lib/seo";
+
+const meta = createMetadata({
+  title: "FAQ Bikin Website Jogja",
+  description:
+    "Jawaban pertanyaan umum jasa pembuatan website Jogja: harga, proses, domain, hosting, revisi, maintenance, dan Local SEO.",
+  path: "/faq",
+  keywords: ["FAQ website Jogja", "biaya dan proses website Jogja"],
+});
+---
+<Base {...meta}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }}
+      />
+      <PageHero
+        eyebrow="FAQ"
+        title="Pertanyaan yang sering muncul sebelum bikin website."
+        description="Jawaban singkat untuk membantu Anda mengambil keputusan dengan tenang."
+      />
+      <Section title="Tanya jawab">
+        <div class="grid gap-4">
+          {faqs.map((faq) => (
+            <details class="rounded-lg border border-stone-200 bg-white p-5">
+              <summary class="cursor-pointer font-bold text-stone-950">
+                {faq.question}
+              </summary>
+              <p class="mt-3 leading-7 text-stone-600">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </Section>
+</Base>
