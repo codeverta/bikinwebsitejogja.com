@@ -1,0 +1,26 @@
+---
+import Section from "./Section.astro";
+// Link silang antar layanan + harga + portofolio, supaya tiap halaman layanan
+// meneruskan otoritas ke halaman lain yang relevan.
+interface Props { current: "company-profile" | "landing-page" | "toko-online" }
+const { current } = Astro.props;
+const services = [
+  { id: "company-profile", href: "/layanan/company-profile", title: "Website company profile", body: "Profil usaha resmi agar bisnis lebih dipercaya." },
+  { id: "landing-page", href: "/layanan/landing-page", title: "Landing page promosi", body: "Satu halaman untuk iklan, kampanye, dan promo." },
+  { id: "toko-online", href: "/layanan/toko-online", title: "Website toko online", body: "Katalog produk dengan order via WhatsApp atau payment gateway." },
+].filter((s) => s.id !== current);
+const more = [
+  { href: "/harga-paket", title: "Paket & harga", body: "Basic mulai Rp1,5 juta, Pro Rp3,5 juta, Bisnis Rp6,5 juta." },
+  { href: "/portofolio", title: "Portofolio", body: "Contoh website dan sistem yang sudah kami kerjakan." },
+];
+---
+<Section title="Lihat juga" description="Layanan lain, harga, dan hasil kerja kami untuk bisnis di Jogja.">
+  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+    {[...services, ...more].map((item) => (
+      <a href={item.href} class="block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-violet-400">
+        <h3 class="text-base font-extrabold">{item.title}</h3>
+        <p class="mt-2 text-sm leading-7 text-slate-600">{item.body}</p>
+      </a>
+    ))}
+  </div>
+</Section>

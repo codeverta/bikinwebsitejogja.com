@@ -1,0 +1,5 @@
+---
+interface Props { title: string; description?: string; dark?: boolean }
+const { title, description, dark = false } = Astro.props;
+---
+<section class={dark ? "section-dark" : "section-light"}><div class="mx-auto max-w-7xl px-6 py-20 md:py-24"><p class={`section-kicker ${dark ? "text-violet-300" : ""}`}>Layanan</p><div class="mt-4 flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><h2 class={`text-3xl font-extrabold tracking-[-.035em] md:text-5xl ${dark ? "text-white" : ""}`}>{title}</h2>{description && <p class={`max-w-lg text-sm leading-7 ${dark ? "text-slate-300" : "text-slate-500"}`}>{description}</p>}</div><div class="mt-12"><slot /></div></div></section>

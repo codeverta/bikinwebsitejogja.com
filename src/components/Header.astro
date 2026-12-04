@@ -1,0 +1,260 @@
+---
+import { Image } from "astro:assets";
+import MegaMenu from "./MegaMenu.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { site, services } from "../lib/site-data";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
+
+const desktopLinks = [
+  { label: "Harga", href: "/harga-paket" },
+  { label: "Blog", href: "/blog" },
+  { label: "Tentang", href: "/tentang-kami" },
+  { label: "Kontak", href: "/hubungi-kami" },
+];
+const mobileLinks = [
+  { label: "Beranda", href: "/" },
+  { label: "Project", href: "/projects" },
+  { label: "Harga", href: "/harga-paket" },
+  { label: "Blog", href: "/blog" },
+  { label: "Tentang kami", href: "/tentang-kami" },
+  { label: "Kontak", href: "/hubungi-kami" },
+];
+---
+<header class="site-header nav" data-nav>
+  <div class="nav-bar">
+    <a href="/" class="nav-brand" aria-label="Bikin Website Jogja, ke beranda">
+      <span class="brand-logo"><Image quality={75} src="/assets/logo-zenit.png" alt="" width={72} height={72} densities={[1, 2]} loading="eager" /></span>
+      <span class="nav-brand-text"><strong>Bikin Website Jogja</strong><small>oleh PT Zenit Technology Solution</small></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navigasi utama" data-nav-desktop data-project-active={isActive("/projects") ? "true" : undefined}>
+      <span class="nav-pill" aria-hidden="true" data-nav-pill></span>
+      <MegaMenu />
+      {desktopLinks.map((l) => (
+        <a href={l.href} class="nav-link" aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <a href={site.whatsapp} class="site-cta nav-cta" target="_blank" rel="noopener">
+        <WhatsAppIcon /><span class="nav-cta-text">Chat WhatsApp</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
+        <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="nav-toggle-label" data-nav-label>Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-menu" class="m-menu" data-menu aria-label="Menu" inert>
+  <div class="m-menu-inner">
+    <nav aria-label="Navigasi mobile">
+      <ul class="m-links">
+        {mobileLinks.map((l, i) => (
+          <li style={`--i:${i}`}><a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+      <div class="m-services" style={`--i:${mobileLinks.length}`}>
+        <p>Layanan</p>
+        <ul>
+          {services.map((s) => <li><a href={s.href} aria-current={isActive(s.href) ? "page" : undefined}>{s.title}</a></li>)}
+        </ul>
+      </div>
+    </nav>
+    <div class="m-foot" style={`--i:${mobileLinks.length + 1}`}>
+      <a href={site.whatsapp} class="m-cta" target="_blank" rel="noopener"><WhatsAppIcon /> Konsultasi gratis via WhatsApp</a>
+      <p>Kantor di Sleman, melayani seluruh DIY. <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ---------- Bar ---------- */
+  .nav { transition: transform .45s cubic-bezier(.16, 1, .3, 1), background-color .3s; }
+  .nav.is-hidden { transform: translateY(-100%); }
+  .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: min(1240px, 100% - 48px); height: 72px; margin-inline: auto; }
+  .nav-brand { display: flex; align-items: center; gap: .7rem; line-height: 1.15; color: white; }
+  .nav-brand .brand-logo { width: 36px; height: 36px; }
+  .nav-brand-text strong { display: block; font-size: 1rem; font-weight: 650; letter-spacing: -.02em; }
+  .nav-brand-text small { display: block; color: #9fb0cc; font-size: .75rem; }
+
+  .nav-desktop { display: flex; align-items: center; gap: 2rem; font-size: .9375rem; font-weight: 550; }
+  .nav-desktop :global(.mega-trigger) { font-size: .9375rem; font-weight: 550; }
+  .nav-link { position: relative; padding-block: .4rem; color: #c9d3e6; }
+  .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #3fc6e6; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+  .nav-link:hover { color: white; }
+  .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+  .nav-link[aria-current="page"] { color: white; }
+
+  .nav-actions { display: flex; align-items: center; gap: .6rem; }
+  .nav-cta { height: 2.75rem; padding-inline: 1.15rem; gap: .5rem; font-size: .9375rem; }
+  .nav-cta :global(svg) { width: 1.15rem; height: 1.15rem; }
+
+  .nav-toggle { display: none; align-items: center; gap: .6rem; height: 2.75rem; padding: 0 1rem 0 .85rem; border: 1.5px solid rgba(255, 255, 255, .28); border-radius: 999px; background: transparent; color: white; font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; transition: border-color .2s, background-color .2s; }
+  .nav-toggle:hover { border-color: white; }
+  .nav-toggle-lines { position: relative; width: 18px; height: 10px; }
+  .nav-toggle-lines i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .45s cubic-bezier(.7, 0, .2, 1), top .45s cubic-bezier(.7, 0, .2, 1); }
+  .nav-toggle-lines i:first-child { top: 0; }
+  .nav-toggle-lines i:last-child { top: 8px; }
+  .nav-toggle[aria-expanded="true"] { background: #3fc6e6; border-color: #3fc6e6; color: #0d1b3e; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-lines i:first-child { top: 4px; transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-lines i:last-child { top: 4px; transform: rotate(-45deg); }
+
+  .nav-bar :global(:focus-visible), .m-menu :global(:focus-visible) { outline: 3px solid #ffc83d; outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- Mobile panel ---------- */
+  .m-menu { position: fixed; inset: 0; z-index: 45; display: none; overflow-y: auto; padding-top: 72px; background: #0d1b3e; color: white; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .6s cubic-bezier(.7, 0, .2, 1), visibility 0s .6s; }
+  .m-menu.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .6s cubic-bezier(.7, 0, .2, 1); }
+  .m-menu-inner { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; min-height: 100%; width: min(1240px, 100% - 48px); margin-inline: auto; padding-block: 1.5rem 2rem; }
+  .m-links { margin: 0; padding: 0; list-style: none; }
+  .m-links li { overflow: hidden; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .m-links a { display: flex; align-items: center; justify-content: space-between; padding: .7rem 0; font-size: clamp(2rem, 9vw, 3rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; color: white; }
+  .m-links a[aria-current="page"] { color: #3fc6e6; }
+  .m-links a::after { content: ""; width: .5em; height: .5em; border-top: 2px solid currentColor; border-right: 2px solid currentColor; rotate: 45deg; scale: .4; opacity: .35; transition: opacity .2s, translate .3s; }
+  .m-links a:hover::after { opacity: 1; translate: 4px 0; }
+
+  .m-links li > a, .m-services, .m-foot { transform: translateY(110%); opacity: 0; transition: transform .7s cubic-bezier(.16, 1, .3, 1), opacity .4s; }
+  .m-menu.is-open .m-links li > a, .m-menu.is-open .m-services, .m-menu.is-open .m-foot { transform: none; opacity: 1; transition-delay: calc(.18s + var(--i, 0) * 45ms); }
+  .m-links li > a { --i: inherit; }
+
+  .m-services { margin-top: 2rem; }
+  .m-services p { color: #9fb0cc; font-size: .9375rem; }
+  .m-services ul { display: grid; gap: .25rem; margin: .6rem 0 0; padding: 0; list-style: none; }
+  .m-services a { display: inline-block; padding: .35rem 0; font-size: 1.1875rem; color: #dbe4f3; }
+  .m-services a:hover, .m-services a[aria-current="page"] { color: #3fc6e6; }
+
+  .m-foot { display: grid; gap: 1rem; }
+  .m-cta { display: flex; align-items: center; justify-content: center; gap: .6rem; height: 3.5rem; border-radius: 999px; background: #3fc6e6; color: #0d1b3e; font-weight: 650; font-size: 1.0625rem; }
+  .m-cta :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .m-foot p { color: #9fb0cc; font-size: .9375rem; }
+  .m-foot p a { color: white; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- Desktop: floating capsule ---------- */
+  @media (min-width: 1024px) {
+    .site-header.nav { padding-block: 12px; border-bottom-color: transparent; background: #0d1b3e; backdrop-filter: none; transition: transform .45s cubic-bezier(.16, 1, .3, 1), background-color .4s; }
+    .site-header.nav.is-scrolled { background: transparent; }
+    .nav-bar { height: 60px; padding: 0 8px 0 10px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 999px; background: rgba(255, 255, 255, .04);
+      transition: width .7s cubic-bezier(.16, 1, .3, 1), background-color .4s, box-shadow .4s, border-color .4s; }
+    .is-scrolled .nav-bar { width: min(1080px, 100% - 48px); border-color: rgba(255, 255, 255, .14); background: rgba(13, 27, 62, .84); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 18px 44px rgba(13, 27, 62, .28); }
+    .nav-brand .brand-logo { width: 38px; height: 38px; }
+
+    .nav-desktop { position: relative; gap: .15rem; }
+    .nav-desktop .nav-link, .nav-desktop :global(.mega-trigger) { position: relative; z-index: 1; padding: .55rem 1rem; border-radius: 999px; color: #c9d3e6; transition: color .25s; }
+    .nav-desktop .nav-link::after { display: none; }
+    .nav-desktop .nav-link:hover, .nav-desktop .nav-link[aria-current="page"], .nav-desktop :global(.mega-trigger:hover), .nav-desktop :global(.mega-trigger[aria-expanded="true"]), .nav-desktop[data-project-active] :global(.mega-trigger) { color: white; }
+    .nav-pill { position: absolute; left: 0; top: 50%; height: 2.5rem; width: 0; border-radius: 999px; background: rgba(255, 255, 255, .1); opacity: 0; translate: 0 -50%;
+      transition: transform .5s cubic-bezier(.16, 1, .3, 1), width .5s cubic-bezier(.16, 1, .3, 1), opacity .3s, background-color .3s; pointer-events: none; }
+    .nav-pill.is-on { opacity: 1; }
+    .nav-pill.is-current { background: rgba(63, 198, 230, .16); }
+    .nav-desktop :global(.mega-panel) { top: calc(100% + 22px); }
+    .nav-desktop :global(.mega-menu-root::after) { height: 26px; }
+
+    .nav-cta { height: 2.75rem; padding-inline: 1.25rem; }
+  }
+
+  /* ---------- Breakpoints ---------- */
+  @media (max-width: 1023px) {
+    .nav-desktop { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .m-menu { display: block; }
+    .nav-bar { height: 64px; }
+    .m-menu { padding-top: 64px; }
+  }
+  @media (max-width: 560px) {
+    .nav-bar { width: calc(100% - 32px); gap: .75rem; }
+    .nav-brand-text small { display: none; }
+    .nav-cta { width: 2.75rem; padding: 0; }
+    .nav-cta-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .nav-toggle-label { display: none; }
+    .nav-toggle { width: 2.75rem; padding: 0; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav, .m-menu, .m-links li > a, .m-services, .m-foot, .nav-toggle-lines i { transition-duration: .01ms !important; transition-delay: 0s !important; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-nav]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const label = document.querySelector<HTMLElement>("[data-nav-label]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+
+  if (header && toggle && menu) {
+    let open = false;
+    const set = (next: boolean, restoreFocus = true) => {
+      open = next;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+      if (label) label.textContent = open ? "Tutup" : "Menu";
+      menu.classList.toggle("is-open", open);
+      menu.toggleAttribute("inert", !open);
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      header.classList.remove("is-hidden");
+      if (open) menu.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
+      else if (restoreFocus) toggle.focus({ preventScroll: true });
+    };
+    toggle.setAttribute("aria-label", "Buka menu");
+    toggle.addEventListener("click", () => set(!open));
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape" && open) set(false); });
+    menu.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) set(false, false); });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches && open) set(false, false); });
+
+    // Keep focus inside the open panel (toggle + panel links).
+    window.addEventListener("keydown", (e) => {
+      if (!open || e.key !== "Tab") return;
+      const items = [toggle, ...menu.querySelectorAll<HTMLElement>("a")];
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      const nextI = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+      e.preventDefault();
+      items[nextI].focus();
+    });
+
+    // Slide the bar away while reading down; bring it back on any upward scroll.
+    let lastY = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (!open) header.classList.toggle("is-hidden", y > 160 && y > lastY + 4);
+      if (y < lastY - 4 || y < 160) header.classList.remove("is-hidden");
+      lastY = y;
+    }, { passive: true });
+  }
+
+  /* ---------- Desktop: sliding pill + compact capsule ---------- */
+  const navDesktop = document.querySelector<HTMLElement>("[data-nav-desktop]");
+  const pill = document.querySelector<HTMLElement>("[data-nav-pill]");
+  if (navDesktop && pill) {
+    const items = [...navDesktop.querySelectorAll<HTMLElement>(":scope > .nav-link, .mega-trigger")];
+    const current = navDesktop.dataset.projectActive
+      ? navDesktop.querySelector<HTMLElement>(".mega-trigger")
+      : navDesktop.querySelector<HTMLElement>('.nav-link[aria-current="page"]');
+    const moveTo = (el: HTMLElement | null) => {
+      if (!el) { pill.classList.remove("is-on"); return; }
+      const box = navDesktop.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      pill.style.transform = `translateX(${r.left - box.left}px)`;
+      pill.style.width = `${r.width}px`;
+      pill.classList.add("is-on");
+      pill.classList.toggle("is-current", el === current);
+    };
+    // Place it on the current page without animating from 0.
+    pill.style.transition = "none";
+    moveTo(current);
+    requestAnimationFrame(() => { pill.style.transition = ""; });
+    items.forEach((el) => {
+      el.addEventListener("pointerenter", () => moveTo(el));
+      el.addEventListener("focus", () => moveTo(el));
+    });
+    navDesktop.addEventListener("pointerleave", () => moveTo(current));
+    navDesktop.addEventListener("focusout", (e) => { if (!navDesktop.contains(e.relatedTarget as Node)) moveTo(current); });
+    document.fonts?.ready.then(() => moveTo(current));
+    window.addEventListener("resize", () => moveTo(current));
+    // The capsule narrows on scroll; keep the pill aligned once that settles.
+    header?.querySelector(".nav-bar")?.addEventListener("transitionend", (e) => { if ((e as TransitionEvent).propertyName === "width") moveTo(current); });
+  }
+  const markScrolled = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
+  markScrolled();
+  window.addEventListener("scroll", markScrolled, { passive: true });
+</script>

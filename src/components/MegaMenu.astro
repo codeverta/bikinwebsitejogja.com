@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+
+const featuredProjects = [
+  { title: "Sistem Gym", description: "Membership, presensi, POS, dan kelas.", href: "/projects/gym-management-system", image: "/assets/products/gym-management.png" },
+  { title: "Sistem Laundry", description: "Order, outlet, tracking, dan notifikasi.", href: "/projects/laundry-management-system", image: "/assets/laundry-management/preview.png" },
+  { title: "POS Coffee Shop", description: "Kasir, stok, pelanggan, dan laporan.", href: "/projects/coffee-shop-pos-management-system", image: "/assets/coffeeshop/preview.png" },
+  { title: "Sistem Kontraktor", description: "Progress, BoQ, anggaran, dan vendor.", href: "/projects/contractor-project-management-erp", image: "/assets/kontraktor/preview.png" },
+  { title: "Website Properti", description: "Listing, agen, komisi, dan portal.", href: "/projects/property-listing-management-system", image: "/assets/property-listing/preview.png" },
+  { title: "Sistem Catering", description: "Menu, produksi, bahan, dan pengiriman.", href: "/projects/catering-kitchen-production-system", image: "/assets/catering/preview.png" },
+];
+---
+<div class="mega-menu-root" data-mega-menu>
+  <button type="button" class="mega-trigger" aria-expanded="false" data-mega-trigger>
+    Project <span class="mega-chevron" aria-hidden="true"></span>
+  </button>
+  <div class="mega-panel">
+    <div class="mega-main">
+      <div class="mega-heading">
+        <div>
+          <small>SOLUSI SIAP DIKEMBANGKAN</small>
+          <strong>Project untuk bisnis lokal Jogja</strong>
+        </div>
+        <a href="/projects">Lihat semua →</a>
+      </div>
+      <div class="mega-links">
+        {featuredProjects.map((project) => (
+          <a href={project.href}>
+            <div class="mega-thumb">
+              <Image quality={75} src={project.image} alt={project.title} width={120} height={90} class="mega-thumb-img" loading="lazy" />
+            </div>
+            <div>
+              <strong>{project.title}</strong>
+              <small>{project.description}</small>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <aside class="mega-highlight">
+      <p>PROJECT PILIHAN</p>
+      <div class="mega-highlight-visual">
+        <span>SEO</span>
+        <span>WEB</span>
+        <span>POS</span>
+      </div>
+      <h3>Belum tahu solusi yang tepat?</h3>
+      <p class="mega-highlight-copy">Ceritakan alur bisnis Anda. Kami bantu petakan website atau sistem yang paling masuk akal.</p>
+      <a href="/hubungi-kami">Diskusikan kebutuhan →</a>
+    </aside>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-mega-menu]");
+  if (root) {
+    const trigger = root.querySelector<HTMLButtonElement>("[data-mega-trigger]")!;
+    const panel = root.querySelector<HTMLElement>(".mega-panel")!;
+    const chevron = root.querySelector<HTMLElement>(".mega-chevron")!;
+    let closeTimer: number | undefined;
+
+    const set = (open: boolean) => {
+      trigger.setAttribute("aria-expanded", String(open));
+      panel.classList.toggle("open", open);
+      chevron.classList.toggle("up", open);
+    };
+    const keepOpen = () => {
+      window.clearTimeout(closeTimer);
+      set(true);
+    };
+    const scheduleClose = () => {
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => set(false), 450);
+    };
+
+    root.addEventListener("mouseenter", keepOpen);
+    root.addEventListener("mouseleave", scheduleClose);
+    trigger.addEventListener("click", () => set(trigger.getAttribute("aria-expanded") !== "true"));
+    panel.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) set(false);
+    });
+    window.addEventListener("keydown", (e) => e.key === "Escape" && set(false));
+    window.addEventListener("mousedown", (e) => {
+      if (!root.contains(e.target as Node)) set(false);
+    });
+  }
+</script>

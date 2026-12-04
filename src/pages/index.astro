@@ -1,0 +1,456 @@
+---
+import "@/styles/home.css";
+import Base from "@/layouts/Base.astro";
+import WhatsAppIcon from "@/components/WhatsAppIcon.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { Image } from "astro:assets";
+import { site, pricing, services } from "@/lib/site-data";
+import { createMetadata, localAreas } from "@/lib/seo";
+
+const meta = createMetadata({
+  title: "Bikin Website Jogja | Jasa Pembuatan Website untuk Bisnis Lokal",
+  description:
+    "Jasa bikin website profesional untuk UMKM dan bisnis di Kota Jogja, Sleman, Bantul, Kulon Progo, dan Gunungkidul. Konsultasi gratis via WhatsApp.",
+  path: "/",
+  keywords: [
+    "bikin website jogja",
+    "jasa pembuatan website jogja",
+    "web design Jogja",
+    "website bisnis lokal Yogyakarta",
+    "jasa website murah Jogja",
+  ],
+});
+
+/* ---------- FAQ (teks yang sama dipakai untuk schema FAQPage) ---------- */
+const faqs = [
+  { question: "Berapa biaya bikin website di Jogja?", answer: "Paket Basic mulai Rp1,5 juta, Pro mulai Rp3,5 juta, dan Bisnis (toko online atau katalog) mulai Rp6,5 juta. Biaya final menyesuaikan jumlah halaman dan fitur, dan kami jelaskan sebelum pembayaran." },
+  { question: "Berapa lama website selesai?", answer: "Umumnya 7-14 hari kerja untuk paket Basic dan Pro, tergantung kesiapan materi seperti logo, foto, dan teks usaha." },
+  { question: "Apakah melayani di luar Kota Jogja?", answer: "Ya. Kami melayani Kota Jogja, Sleman, Bantul, Kulon Progo, dan Gunungkidul. Konsultasi bisa lewat WhatsApp atau bertemu langsung di tempat usaha Anda." },
+  { question: "Apakah website saya bisa muncul di Google?", answer: "Setiap paket sudah termasuk SEO dasar: judul, deskripsi, struktur heading, dan Google Maps. Paket Pro dan Bisnis menambah SEO lokal dan schema markup. Posisi di Google tidak bisa dijanjikan, tetapi fondasinya kami siapkan dengan benar." },
+];
+
+/* ---------- Hero sentence builder ---------- */
+const businesses = [
+  { word: "kafe", query: "kafe buat nugas di", poster: "/assets/coffeeshop/preview.png", href: "/projects/coffee-shop-pos-management-system" },
+  { word: "laundry", query: "laundry kiloan di", poster: "/assets/laundry-management/preview.png", href: "/projects/laundry-management-system" },
+  { word: "catering", query: "catering nasi box di", poster: "/assets/catering/preview.png", href: "/projects/catering-kitchen-production-system" },
+  { word: "gym", query: "gym murah di", poster: "/assets/products/gym-management.png", href: "/projects/gym-management-system" },
+  { word: "rental camping", query: "sewa tenda di", poster: "/assets/camping/preview.png", href: "/projects/outdoor-gear-rental-management-system" },
+  { word: "toko online", query: "oleh-oleh khas", poster: "/assets/landing-page/business-owner.jpeg", href: "/layanan/toko-online" },
+];
+const places = ["Jogja", "Sleman", "Bantul", "Kulon Progo", "Gunungkidul"];
+const goals = ["chat WhatsApp", "booking online", "mampir ke toko"];
+
+const waText = (b: string, p: string, g: string) =>
+  `${site.whatsapp}?text=${encodeURIComponent(`Halo, saya punya ${b} di ${p}. Saya ingin website supaya pelanggan ${g}.`)}`;
+
+/* ---------- Clients (from codeverta.com) ---------- */
+const clientsA = [
+  { name: "Universitas Negeri Yogyakarta", image: "/assets/images/uny.png", w: 1134, h: 274 },
+  { name: "Kementerian Komunikasi dan Digital", image: "/assets/images/komdigi.png", w: 1124, h: 791 },
+  { name: "Bapperida Papua", image: "/assets/images/bapperida.png", w: 1022, h: 300 },
+  { name: "Tribunnews", image: "/assets/images/tribunnews.svg", w: 300, h: 60 },
+  { name: "NSC Bantu Perizinan", image: "/assets/images/nsc.png", w: 1615, h: 557 },
+  { name: "Million Candles", image: "/assets/images/souvenirlilin.png", w: 1116, h: 232 },
+  { name: "Manglayang Academia", image: "/assets/images/manglayang.png", w: 1017, h: 201 },
+];
+const clientsB = [
+  { name: "Global Inti Sekawan", image: "/assets/images/gis.png", w: 729, h: 729 },
+  { name: "Roxgym", image: "/assets/images/roxgym.png", w: 1254, h: 1254 },
+  { name: "Kita Future", image: "/assets/images/logo-kitafuture.png", w: 500, h: 500 },
+  { name: "Inspirasien", image: "/assets/images/logo-inspirasien.png", w: 992, h: 400 },
+  { name: "Prorope Services", image: "/assets/images/prorope-logo.jpg", w: 1076, h: 1076 },
+  { name: "Indonesia Candle", image: "/assets/images/indonesia-candle-logo.webp", w: 970, h: 70 },
+];
+
+/* ---------- Journey: a real sequence, so it is numbered ---------- */
+const steps = [
+  { title: "Dicari", body: "Orang Sleman mengetik “catering nasi box dekat sini”. Nama usaha Anda muncul di Google, lengkap dengan jam buka dan lokasi." },
+  { title: "Dibuka", body: "Halaman terbuka cepat di HP. Menu, harga, dan foto masakan langsung terlihat tanpa harus scroll panjang." },
+  { title: "Dihubungi", body: "Satu ketukan membuka WhatsApp dengan pesan yang sudah terisi. Calon pelanggan tinggal kirim." },
+  { title: "Dipesan lagi", body: "Pelanggan menyimpan link Anda. Minggu depan mereka kembali dan pesan tanpa perlu cari ulang." },
+];
+
+/* ---------- Work rail ---------- */
+const work = [
+  { name: "POS kafe dan restoran", poster: "/assets/coffeeshop/preview.png", href: "/projects/coffee-shop-pos-management-system" },
+  { name: "Sistem laundry kiloan", poster: "/assets/laundry-management/preview.png", href: "/projects/laundry-management-system" },
+  { name: "Produksi dapur catering", poster: "/assets/catering/preview.png", href: "/projects/catering-kitchen-production-system" },
+  { name: "Membership gym", poster: "/assets/products/gym-management.png", href: "/projects/gym-management-system" },
+  { name: "Rental alat camping", poster: "/assets/camping/preview.png", href: "/projects/outdoor-gear-rental-management-system" },
+  { name: "Tiket event lari", poster: "/assets/products/46.png", href: "/projects/ultra-trail-ticketing-system" },
+  { name: "Undangan pernikahan digital", poster: "/assets/products/42.png", href: "/projects/digital-wedding-invitation-platform" },
+  { name: "Proyek kontraktor", poster: "/assets/kontraktor/preview.png", href: "/projects/contractor-project-management-erp" },
+];
+---
+<Base {...meta}>
+<div class="home">
+
+  <!-- ============ HERO ============ -->
+  <section class="h-hero" aria-labelledby="hero-title">
+    <div class="h-wrap h-hero-grid">
+      <div class="h-hero-copy">
+        <h1 id="hero-title" class="h-sentence" data-sentence>
+          <span class="h-line"><span>Bikin website untuk </span></span>
+          <span class="h-line"><button type="button" class="slot" data-slot="business" data-values={JSON.stringify(businesses.map((b) => b.word))} aria-label={`Ganti jenis usaha, sekarang ${businesses[0].word}`}><span class="slot-track"><span class="slot-word">{businesses[0].word}</span></span></button> <span>Anda di </span></span>
+          <span class="h-line"><button type="button" class="slot slot-alt" data-slot="place" data-values={JSON.stringify(places)} aria-label={`Ganti lokasi, sekarang ${places[0]}`}><span class="slot-track"><span class="slot-word">{places[0]}</span></span></button><span>, biar </span></span>
+          <span class="h-line"><span>pelanggan </span></span>
+          <span class="h-line"><button type="button" class="slot" data-slot="goal" data-values={JSON.stringify(goals)} aria-label={`Ganti tujuan, sekarang ${goals[0]}`}><span class="slot-track"><span class="slot-word">{goals[0]}</span></span></button><span>.</span></span>
+        </h1>
+        <p class="h-hint">Klik kata di dalam kotak untuk menyesuaikan dengan usaha Anda.</p>
+        <div class="h-actions">
+          <a class="btn btn-cyan magnetic" data-wa href={waText(businesses[0].word, places[0], goals[0])} target="_blank" rel="noopener">
+            <WhatsAppIcon /> <span data-wa-label>Chat soal {businesses[0].word} saya</span>
+          </a>
+          <a class="btn btn-line" href="/projects">Lihat contoh project</a>
+        </div>
+        <p class="sr-only" aria-live="polite" data-live></p>
+      </div>
+
+      <div class="h-stage" aria-hidden="true">
+        <div class="h-search">
+          <span class="h-g">G</span>
+          <span class="h-query"><span data-query>{businesses[0].query} {places[0]}</span><i class="caret"></i></span>
+        </div>
+        <div class="h-result">
+          <span class="h-result-url">bikinwebsitejogja.com › contoh</span>
+          <strong><span data-result-name>{businesses[0].word}</span> Anda di <span data-result-place>{places[0]}</span></strong>
+          <span class="h-result-meta"><span>Buka hari ini</span><span>Chat WhatsApp</span><span>Lihat lokasi</span></span>
+        </div>
+        <div class="h-posters">
+          {businesses.map((b, i) => (
+            <a href={b.href} class:list={["h-poster", { "is-on": i === 0 }]} data-poster={i} tabindex="-1">
+              <Image src={b.poster} alt="" width={720} height={720} widths={[360, 540, 720]} sizes="(max-width: 900px) 80vw, 34vw" quality={75} loading={i === 0 ? "eager" : "lazy"} />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLIENTS ============ -->
+  <section class="h-clients" aria-labelledby="clients-title">
+    <div class="h-wrap"><h2 id="clients-title" class="h-clients-title">Dipercaya UMKM, startup, kampus, dan instansi pemerintah lewat Codeverta, induk perusahaan kami.</h2></div>
+    <div class="marquee">
+      <div class="marquee-track">
+        {[...clientsA, ...clientsA].map((c, i) => (
+          <span class="logo" aria-hidden={i >= clientsA.length ? "true" : undefined}><Image src={c.image} alt={i >= clientsA.length ? "" : c.name} width={Math.round((c.w / c.h) * 56)} height={56} densities={[1, 2]} quality={75} loading="lazy" /></span>
+        ))}
+      </div>
+    </div>
+    <div class="marquee marquee-rev">
+      <div class="marquee-track">
+        {[...clientsB, ...clientsB].map((c, i) => (
+          <span class="logo" aria-hidden={i >= clientsB.length ? "true" : undefined}><Image src={c.image} alt={i >= clientsB.length ? "" : c.name} width={Math.round((c.w / c.h) * 56)} height={56} densities={[1, 2]} quality={75} loading="lazy" /></span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY ============ -->
+  <section class="h-journey" aria-labelledby="journey-title">
+    <div class="h-wrap">
+      <h2 id="journey-title" class="h-title">Dari dicari sampai dipesan lagi.</h2>
+      <p class="h-lede">Contohnya catering di Sleman. Website yang baik bekerja di empat momen ini, bahkan saat Anda sedang sibuk di dapur.</p>
+    </div>
+    <div class="h-wrap h-journey-grid">
+      <div class="j-stage" aria-hidden="true">
+        <div class="j-photo">
+          <Image src="/assets/landing-page/chef.jpeg" alt="" width={1024} height={683} widths={[480, 768, 1024]} sizes="(max-width: 900px) 92vw, 46vw" quality={75} loading="lazy" />
+        </div>
+        <div class="j-chip j-chip-0"><span class="h-g">G</span> catering nasi box dekat sini</div>
+        <div class="j-chip j-chip-1"><b>Menu hari ini</b><span>Nasi box ayam bakar</span><span>Snack box rapat</span></div>
+        <div class="j-chip j-chip-2"><WhatsAppIcon /> Halo, mau pesan 50 nasi box untuk Sabtu.</div>
+        <div class="j-chip j-chip-3"><b>Pesan lagi</b><span>Sama seperti minggu lalu, ya.</span></div>
+        <div class="j-progress"><span data-progress></span></div>
+      </div>
+      <ol class="j-steps">
+        {steps.map((s, i) => (
+          <li class="j-step" data-step={i}>
+            <span class="j-num">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ WORK RAIL ============ -->
+  <section class="h-work" aria-labelledby="work-title">
+    <div class="h-wrap h-work-head">
+      <h2 id="work-title" class="h-title">Yang sudah kami bangun untuk usaha seperti Anda.</h2>
+      <a class="text-link" href="/projects">Semua 23 project</a>
+    </div>
+    <div class="rail" data-rail tabindex="0" aria-label="Daftar project, geser ke samping">
+      {work.map((w) => (
+        <a class="rail-item" href={w.href} draggable="false">
+          <span class="rail-img"><Image src={w.poster} alt="" width={560} height={560} widths={[320, 560]} sizes="(max-width: 700px) 72vw, 28vw" quality={75} loading="lazy" draggable="false" /></span>
+          <span class="rail-name">{w.name}</span>
+        </a>
+      ))}
+    </div>
+    <span class="rail-cursor" data-rail-cursor aria-hidden="true">Geser</span>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="h-services" aria-labelledby="services-title">
+    <div class="h-wrap">
+      <h2 id="services-title" class="h-title">Jasa website untuk bisnis di Jogja.</h2>
+      <p class="h-lede">Pilih sesuai tujuan: dipercaya, promosi, atau jualan online.</p>
+      <div class="svc-list">
+        {services.map((s) => (
+          <a class="svc" href={s.href}>
+            <h3 class="svc-name">{s.title}</h3>
+            <p class="svc-sum">{s.summary}</p>
+            <span class="svc-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="h-pricing" aria-labelledby="pricing-title">
+    <div class="h-wrap">
+      <h2 id="pricing-title" class="h-title">Harga jelas sejak awal.</h2>
+      <p class="h-lede">Pilih paket sebagai titik awal. Kami sesuaikan lagi setelah ngobrol soal kebutuhan Anda.</p>
+      <div class="price-list">
+        {pricing.map((p, i) => (
+          <details class="price" open={i === 1}>
+            <summary>
+              <span class="price-name">{p.name}</span>
+              <span class="price-fit">{p.fit}</span>
+              <span class="price-amount">{p.price}</span>
+              <span class="price-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="price-body">
+              <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+              <a class="btn btn-ink" href={`${site.whatsapp}?text=${encodeURIComponent(`Halo, saya tertarik paket ${p.name}.`)}`} target="_blank" rel="noopener">Tanya paket {p.name}</a>
+            </div>
+          </details>
+        ))}
+      </div>
+      <a class="text-link" href="/harga-paket">Bandingkan semua fitur paket</a>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="h-faq" aria-labelledby="faq-title">
+    <JsonLd data={{
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+    }} />
+    <div class="h-wrap">
+      <h2 id="faq-title" class="h-title">Pertanyaan yang sering ditanya.</h2>
+      <div class="price-list">
+        {faqs.map((f) => (
+          <details class="price faq">
+            <summary><span class="price-name">{f.question}</span><span class="price-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>{f.answer}</p></div>
+          </details>
+        ))}
+      </div>
+      <a class="text-link" href="/faq">Lihat semua FAQ</a>
+    </div>
+  </section>
+
+  <!-- ============ LOCATION ============ -->
+  <section class="h-place" aria-labelledby="place-title">
+    <div class="h-wrap h-place-grid">
+      <div>
+        <h2 id="place-title" class="h-title">Kantor kami di Sleman. Ngobrol langsung juga boleh.</h2>
+        <p class="h-lede">Kami melayani seluruh Daerah Istimewa Yogyakarta, dan bisa ketemu di tempat usaha Anda.</p>
+        <ul class="areas">
+          {localAreas.map((a) => <li>{a}</li>)}
+        </ul>
+        <a class="text-link" href={site.mapUrl} target="_blank" rel="noreferrer">Buka di Google Maps</a>
+      </div>
+      <div class="map">
+        <iframe title="Lokasi kantor di Google Maps" src="https://www.google.com/maps?q=-7.7248765,110.3979139&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="h-final" aria-labelledby="final-title">
+    <div class="h-wrap">
+      <h2 id="final-title" class="h-final-type"><span>Ngobrol dulu.</span><span>Gratis.</span></h2>
+      <p class="h-final-copy">Ceritakan usaha Anda lewat WhatsApp. Kami balas dengan saran yang masuk akal untuk anggaran Anda, tanpa istilah teknis.</p>
+      <a class="btn btn-cyan btn-lg magnetic" href={site.whatsapp} target="_blank" rel="noopener"><WhatsAppIcon /> Chat WhatsApp sekarang</a>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(pointer: fine)").matches;
+
+  /* ---------- Hero: load sequence ---------- */
+  requestAnimationFrame(() => document.querySelector(".h-hero")?.classList.add("is-in"));
+
+  /* ---------- Hero: sentence slots ---------- */
+  const WA = "https://wa.me/62881011692615";
+  const queries = ["kafe buat nugas di", "laundry kiloan di", "catering nasi box di", "gym murah di", "sewa tenda di", "oleh-oleh khas"];
+  const state: Record<string, number> = { business: 0, place: 0, goal: 0 };
+  const slots = [...document.querySelectorAll<HTMLButtonElement>("[data-slot]")];
+  const valuesOf = (b: HTMLButtonElement): string[] => JSON.parse(b.dataset.values!);
+  const current = (name: string) => {
+    const b = slots.find((s) => s.dataset.slot === name)!;
+    return valuesOf(b)[state[name]];
+  };
+  const labels: Record<string, string> = { business: "jenis usaha", place: "lokasi", goal: "tujuan" };
+
+  // Lock each slot's width to its word so the sentence reflows smoothly.
+  const measure = (b: HTMLButtonElement, word: string) => {
+    const probe = document.createElement("span");
+    probe.className = "slot-word slot-probe";
+    probe.textContent = word;
+    b.querySelector(".slot-track")!.appendChild(probe);
+    // offsetWidth ignores the hero's entrance scale transform.
+    const w = probe.offsetWidth;
+    probe.remove();
+    return w;
+  };
+  const fit = (b: HTMLButtonElement) => {
+    b.querySelector<HTMLElement>(".slot-track")!.style.width = `${measure(b, valuesOf(b)[state[b.dataset.slot!]])}px`;
+  };
+
+  const roll = (b: HTMLButtonElement) => {
+    const name = b.dataset.slot!;
+    const values = valuesOf(b);
+    state[name] = (state[name] + 1) % values.length;
+    const next = values[state[name]];
+    const track = b.querySelector<HTMLElement>(".slot-track")!;
+    const old = track.querySelector<HTMLElement>(".slot-word:not(.slot-probe)")!;
+    const word = document.createElement("span");
+    word.className = "slot-word";
+    word.textContent = next;
+    track.style.width = `${measure(b, next)}px`;
+    b.setAttribute("aria-label", `Ganti ${labels[name]}, sekarang ${next}`);
+    if (reduce) {
+      old.replaceWith(word);
+    } else {
+      word.classList.add("is-entering");
+      track.appendChild(word);
+      const ease = "cubic-bezier(.7,0,.2,1)";
+      old.animate([{ transform: "translateY(0)" }, { transform: "translateY(-115%)" }], { duration: 520, easing: ease, fill: "forwards" }).onfinish = () => old.remove();
+      word.animate([{ transform: "translateY(115%)" }, { transform: "translateY(0)" }], { duration: 520, easing: ease }).onfinish = () => word.classList.remove("is-entering");
+    }
+    update(name);
+  };
+
+  const liveEl = document.querySelector<HTMLElement>("[data-live]");
+  const waLink = document.querySelector<HTMLAnchorElement>("[data-wa]");
+  const waLabel = document.querySelector<HTMLElement>("[data-wa-label]");
+  const queryEl = document.querySelector<HTMLElement>("[data-query]");
+  const nameEl = document.querySelector<HTMLElement>("[data-result-name]");
+  const placeEl = document.querySelector<HTMLElement>("[data-result-place]");
+  const posters = [...document.querySelectorAll<HTMLElement>("[data-poster]")];
+  let typing: number | undefined;
+
+  const typeQuery = (text: string) => {
+    if (!queryEl) return;
+    window.clearInterval(typing);
+    if (reduce) { queryEl.textContent = text; return; }
+    let i = 0;
+    queryEl.textContent = "";
+    typing = window.setInterval(() => {
+      queryEl.textContent = text.slice(0, ++i);
+      if (i >= text.length) window.clearInterval(typing);
+    }, 38);
+  };
+
+  function update(changed: string) {
+    const b = current("business"), p = current("place"), g = current("goal");
+    if (waLink) waLink.href = `${WA}?text=${encodeURIComponent(`Halo, saya punya ${b} di ${p}. Saya ingin website supaya pelanggan ${g}.`)}`;
+    if (waLabel) waLabel.textContent = `Chat soal ${b} saya`;
+    if (liveEl) liveEl.textContent = `Bikin website untuk ${b} Anda di ${p}, biar pelanggan ${g}.`;
+    if (changed === "goal") return;
+    typeQuery(`${queries[state.business]} ${p}`);
+    if (nameEl) nameEl.textContent = b;
+    if (placeEl) placeEl.textContent = p;
+    if (changed === "business") posters.forEach((el, i) => el.classList.toggle("is-on", i === state.business));
+  }
+
+  let auto: number | undefined;
+  const stopAuto = () => window.clearInterval(auto);
+  slots.forEach((b) => {
+    fit(b);
+    b.addEventListener("click", () => { stopAuto(); roll(b); });
+  });
+  document.fonts?.ready.then(() => slots.forEach(fit));
+  window.addEventListener("resize", () => slots.forEach(fit));
+
+  // Until the visitor touches a slot, gently cycle the business type so the
+  // sentence shows it can change.
+  if (!reduce) {
+    const business = slots.find((s) => s.dataset.slot === "business");
+    window.setTimeout(() => {
+      auto = window.setInterval(() => business && roll(business), 2600);
+    }, 1800);
+    document.querySelector(".h-hero")?.addEventListener("pointerdown", stopAuto, { once: true });
+  }
+
+  /* ---------- Journey: active step ---------- */
+  const stepEls = [...document.querySelectorAll<HTMLElement>("[data-step]")];
+  const stage = document.querySelector<HTMLElement>(".j-stage");
+  const progress = document.querySelector<HTMLElement>("[data-progress]");
+  const setStep = (n: number) => {
+    stepEls.forEach((el, i) => el.classList.toggle("is-active", i === n));
+    stage?.setAttribute("data-active", String(n));
+    if (progress) progress.style.transform = `scaleX(${(n + 1) / stepEls.length})`;
+  };
+  setStep(0);
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && setStep(Number((e.target as HTMLElement).dataset.step))),
+    { rootMargin: "-45% 0px -45% 0px" },
+  );
+  stepEls.forEach((el) => io.observe(el));
+
+  /* ---------- Work rail: drag to scroll + cursor bubble ---------- */
+  const rail = document.querySelector<HTMLElement>("[data-rail]");
+  const bubble = document.querySelector<HTMLElement>("[data-rail-cursor]");
+  if (rail) {
+    let down = false, startX = 0, startScroll = 0, moved = 0;
+    rail.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = 0; startX = e.clientX; startScroll = rail.scrollLeft;
+      rail.classList.add("is-dragging");
+    });
+    window.addEventListener("pointerup", () => { down = false; rail.classList.remove("is-dragging"); });
+    rail.addEventListener("pointermove", (e) => {
+      if (bubble && fine) {
+        bubble.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      }
+      if (!down) return;
+      const dx = e.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      rail.scrollLeft = startScroll - dx;
+    });
+    rail.addEventListener("click", (e) => { if (moved > 6) { e.preventDefault(); moved = 0; } }, true);
+    if (bubble && fine) {
+      rail.addEventListener("pointerenter", () => bubble.classList.add("is-on"));
+      rail.addEventListener("pointerleave", () => bubble.classList.remove("is-on"));
+      rail.addEventListener("pointerover", (e) => {
+        bubble.textContent = (e.target as HTMLElement).closest(".rail-item") ? "Buka" : "Geser";
+      });
+    }
+  }
+
+  /* ---------- Magnetic buttons ---------- */
+  if (fine && !reduce) {
+    document.querySelectorAll<HTMLElement>(".magnetic").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - (r.left + r.width / 2);
+        const y = e.clientY - (r.top + r.height / 2);
+        el.style.transform = `translate(${x * 0.22}px, ${y * 0.3}px)`;
+      });
+      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+    });
+  }
+</script>

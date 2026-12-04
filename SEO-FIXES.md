@@ -25,14 +25,14 @@ torrent, qr code) — bukan keyword "jasa website Jogja".
 ## Perubahan yang Dikerjakan
 
 ### 1. Canonical host diseragamkan ke www ✅
-**File:** `app/site-data.ts`
+**File:** `src/lib/site-data.ts`
 - `site.url` diubah dari `https://bikinwebsitejogja.com` → `https://www.bikinwebsitejogja.com`
-- Karena `site.url` dipakai di `seo.ts`, `sitemap.ts`, `robots.ts`, dan schema,
+- Karena `site.url` dipakai di `seo.ts`, sitemap, robots, dan schema,
   semua canonical/OG/sitemap sekarang konsisten di satu host (www).
 - Sebelumnya: canonical tag = non-www, tapi situs dilayani di www → Google bingung.
 
 ### 2. 301 redirect untuk URL lama yang punya padanan ✅
-**File:** `next.config.ts` + `proxy.ts`
+**File:** `src/lib/redirects.mjs` (Astro `redirects`)
 | URL lama | → | URL baru |
 |----------|---|----------|
 | `/about` | 301 | `/tentang-kami` |
@@ -45,14 +45,14 @@ torrent, qr code) — bukan keyword "jasa website Jogja".
 | `/services` | 301 | `/layanan/company-profile` |
 
 ### 3. 410 Gone untuk konten mirror lama ✅
-**File:** `proxy.ts` (Next.js 16: `middleware.ts` → `proxy.ts`)
+**File:** `integrations/gone.mjs` (route 410 di `.vercel/output/config.json`)
 - Semua prefix legacy (`/cybersecurity`, `/produk/<slug>`, `/tutorials`, `/ai`,
   `/startups`, `/news`, `/gadget`, `/course`, `/editor`, `/download`, `/qr`,
   `/image`, `/pdf`, `/short`, `/careers`, `/industry`, `/<locale>` dll) → **HTTP 410 Gone**
 - 410 lebih cepat menghapus URL dari indeks Google dibanding 404.
 
 ### 4. Robots & Sitemap diperbaiki ✅
-**File:** `app/robots.ts`, `app/sitemap.ts`
+**File:** `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`
 - robots: `Host` + `Sitemap` pakai www
 - sitemap: semua URL www, `lastmod` mengikuti tanggal artikel terbaru,
   priority & changefreq dirapikan (legal pages diturunkan ke 0.3)
@@ -71,7 +71,7 @@ torrent, qr code) — bukan keyword "jasa website Jogja".
 **File:** `app/layout.tsx`, `app/page.tsx`, 3 halaman layanan
 - Homepage title: "Bikin Website Jogja | Jasa Pembuatan Website untuk Bisnis Lokal"
 - Layout: keywords lokal, authors, publisher, robots.googleBot, og/twitter lengkap
-- Google Search Console verification via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
+- Google Search Console verification via `PUBLIC_GOOGLE_SITE_VERIFICATION`
 
 ### 7. Konten diperkaya ✅
 **File:** `app/layanan/*/page.tsx`
@@ -105,7 +105,7 @@ TSC: 0 error  |  Build: 0 error  |  55 halaman ter-generate
 
 ## Langkah Manual Setelah Deploy
 
-1. **Verifikasi domain di Google Search Console** → set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
+1. **Verifikasi domain di Google Search Console** → set `PUBLIC_GOOGLE_SITE_VERIFICATION`
 2. **Submit ulang sitemap**: `https://www.bikinwebsitejogja.com/sitemap.xml`
 3. **Minta re-index**: di GSC → URL Inspection → validasi perbaikan untuk
    kategori "Not found (404)" dan "Crawled – currently not indexed".

@@ -1,0 +1,39 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHero from "@/components/PageHero.astro";
+import Section from "@/components/Section.astro";
+import { createMetadata } from "@/lib/seo";
+
+const meta = createMetadata({
+  title: "Disclaimer",
+  description:
+    "Penyangkalan layanan Bikin Website Jogja terkait hasil bisnis, konten klien, dan layanan pihak ketiga.",
+  path: "/disclaimer",
+  keywords: [],
+  includeLocalKeywords: false,
+});
+---
+<Base {...meta}>
+      <PageHero
+        eyebrow="Legal"
+        title="Penyangkalan"
+        description="Batas tanggung jawab layanan agar ekspektasi proyek tetap sehat dan transparan."
+      />
+      <Section title="Batas tanggung jawab">
+        <div class="rounded-lg bg-white p-7 text-lg leading-8 text-stone-700 shadow-sm">
+          <p>
+            Kami berupaya membuat website yang baik secara struktur, tampilan,
+            copywriting, dan SEO dasar. Namun, hasil bisnis seperti jumlah
+            penjualan, peringkat Google, atau volume inquiry dapat dipengaruhi
+            banyak faktor di luar kendali kami, termasuk kualitas penawaran,
+            anggaran promosi, persaingan pasar, reputasi brand, dan aktivitas
+            pemasaran lanjutan.
+          </p>
+          <p class="mt-4">
+            Klien bertanggung jawab atas keakuratan materi, legalitas konten,
+            hak penggunaan foto, dan klaim yang dipublikasikan di website.
+            Layanan pihak ketiga mengikuti kebijakan masing-masing penyedia.
+          </p>
+        </div>
+      </Section>
+</Base>

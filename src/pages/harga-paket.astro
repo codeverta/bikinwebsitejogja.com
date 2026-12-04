@@ -1,0 +1,77 @@
+---
+import Base from "@/layouts/Base.astro";
+import Button from "@/components/Button.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import Section from "@/components/Section.astro";
+import { pricing, site } from "@/lib/site-data";
+import { createMetadata } from "@/lib/seo";
+
+const meta = createMetadata({
+  title: "Harga Paket Website Jogja | Basic, Pro, Bisnis",
+  description:
+    "Harga jasa pembuatan website Jogja mulai Rp1,5 juta. Bandingkan paket Basic, Pro, dan Bisnis untuk UMKM di Sleman, Bantul, dan Yogyakarta.",
+  path: "/harga-paket",
+  keywords: ["harga website Jogja", "biaya bikin website Jogja", "paket website UMKM Jogja"],
+});
+---
+<Base {...meta}>
+      <JsonLd data={{
+        "@context":"https://schema.org",
+        "@type":"OfferCatalog",
+        name:"Paket Jasa Pembuatan Website Jogja",
+        url:`${site.url}/harga-paket`,
+        itemListElement:pricing.map((plan,index)=>({
+          "@type":"Offer",
+          position:index+1,
+          name:`Paket Website ${plan.name}`,
+          priceCurrency:"IDR",
+          price:[1500000,3500000,6500000][index],
+          availability:"https://schema.org/InStock",
+          url:`${site.url}/harga-paket#paket`,
+          itemOffered:{"@type":"Service",name:`Jasa Pembuatan Website ${plan.name}`,provider:{"@id":`${site.url}/#business`}},
+        })),
+      }}/>
+      <section class="pricing-hero">
+        <div class="pricing-orb pricing-orb-one" /><div class="pricing-orb pricing-orb-two" />
+        <div class="relative mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
+          <span class="pricing-badge">PAKET WEBSITE JOGJA · MULAI RP1,5 JUTA</span>
+          <h1 class="mt-7 text-balance text-5xl font-extrabold leading-[1.04] tracking-[-.05em] text-white md:text-7xl">Harga jelas. Website siap bekerja untuk bisnis.</h1>
+          <p class="mx-auto mt-7 max-w-2xl text-lg leading-8 text-violet-100">Pilih paket awal yang paling dekat dengan kebutuhan Anda. Lingkup final tetap fleksibel setelah konsultasi.</p>
+          <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><a href="#paket" class="button-white h-14 px-8">Bandingkan Paket ↓</a><a href={site.whatsapp} class="button-ghost h-14 px-8">Tanya via WhatsApp →</a></div>
+        </div>
+      </section>
+      <div id="paket"><Section title="Tabel paket harga" description="Harga berikut adalah estimasi awal. Setelah konsultasi, kami susun ruang lingkup final agar tidak ada biaya yang samar.">
+        <div class="overflow-x-auto rounded-lg border border-stone-200 bg-white">
+          <table class="w-full min-w-[820px] text-left text-sm">
+            <thead class="bg-stone-100 text-stone-900">
+              <tr>
+                <th class="p-4">Paket</th>
+                <th class="p-4">Harga</th>
+                <th class="p-4">Paling cocok untuk</th>
+                <th class="p-4">Fitur</th>
+                <th class="p-4">CTA</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pricing.map((plan) => (
+                <tr class="border-t border-stone-200 align-top">
+                  <td class="p-4 text-lg font-bold text-emerald-900">{plan.name}</td>
+                  <td class="p-4 font-semibold">{plan.price}</td>
+                  <td class="p-4">{plan.fit}</td>
+                  <td class="p-4">
+                    <ul class="grid gap-2">
+                      {plan.features.map((feature) => (
+                        <li>- {feature}</li>
+                      ))}
+                    </ul>
+                  </td>
+                  <td class="p-4">
+                    <Button href={site.whatsapp} label="Tanya Paket" variant="solid" />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section></div>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Card from "../Card.astro";
+import type { BlogPost } from "@/lib/blog-data";
+interface Props { posts: BlogPost[] }
+const { posts } = Astro.props;
+---
+<div class="grid gap-5 md:grid-cols-3">
+  {posts.map((post) => (
+    <Card title={post.title}>
+      <p>{post.excerpt}</p>
+      <a href={`/blog/${post.slug}`} class="mt-4 inline-flex font-semibold text-emerald-800">Baca juga</a>
+    </Card>
+  ))}
+</div>

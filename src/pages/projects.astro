@@ -1,0 +1,44 @@
+---
+import Base from "@/layouts/Base.astro";
+import { Image } from "astro:assets";
+import projectData from "@/data/projects.json";
+import { createMetadata } from "@/lib/seo";
+
+const meta = createMetadata({
+  title: "Project Website & Sistem Bisnis Jogja",
+  description:
+    "Lihat project website, POS, ERP, aplikasi, dan sistem manajemen untuk UMKM serta perusahaan di Jogja dan seluruh Daerah Istimewa Yogyakarta.",
+  path: "/projects",
+  keywords: ["portofolio website Jogja", "aplikasi bisnis Jogja", "software house Jogja"],
+});
+---
+<Base {...meta}>
+      <section class="projects-hero text-white">
+        <div class="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:py-28">
+          <div><p class="section-kicker text-cyan-300">23 project · PT Zenit Technology Solution</p><h1 class="mt-5 max-w-4xl text-balance text-5xl font-extrabold leading-[1.05] tracking-[-.045em] md:text-7xl">Sistem digital yang tumbuh bersama bisnis Jogja.</h1><p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">Website, POS, ERP, dan aplikasi operasional yang dapat disesuaikan untuk UMKM hingga perusahaan di Yogyakarta.</p><a href="#daftar-project" class="mt-9 inline-flex font-bold text-cyan-300">Jelajahi project ↓</a></div>
+          <div class="projects-hero-stack">
+            {projectData.projects.slice(0,3).map(({product},index)=><a href={`/projects/${product.id}`} class={`projects-hero-card card-${index+1}`}><div class="relative h-28 w-36 shrink-0 overflow-hidden rounded-xl"><Image widths={[320, 640, 1024, 1600]} quality={75} src={product.image} alt={product.name} width={288} height={224} sizes="144px" class="absolute inset-0 h-full w-full object-cover" /></div><div><small>{product.category}</small><strong>{product.name}</strong><span>Lihat detail →</span></div></a>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="section-light" id="daftar-project">
+        <div class="mx-auto max-w-7xl px-6 py-20 md:py-28">
+          <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div><p class="section-kicker">Daftar project</p><h2 class="mt-3 text-3xl font-extrabold tracking-[-.035em] md:text-5xl">Pilih solusi sesuai bisnis Anda</h2></div>
+            <p class="max-w-md text-sm leading-7 text-slate-600">Seluruh project dapat dikembangkan dan disesuaikan dengan proses bisnis lokal Anda di Jogja.</p>
+          </div>
+          <div class="projects-grid mt-12">
+            {projectData.projects.map(({ product }) => (
+              <a href={`/projects/${product.id}`} class="catalog-card">
+                <div class="catalog-image"><Image widths={[320, 640, 1024, 1600]} quality={75} src={product.image} alt={`${product.name} untuk bisnis Jogja`} width={800} height={500} sizes="(max-width: 640px) 92vw, (max-width: 900px) 46vw, 30vw" loading="lazy" /></div>
+                <span class="catalog-card-tag">{product.category}</span>
+                <h2>{product.name}</h2>
+                <p>{product.description}</p>
+                <span class="catalog-link">Lihat detail project →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+</Base>

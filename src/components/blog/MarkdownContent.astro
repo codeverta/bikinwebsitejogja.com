@@ -1,0 +1,111 @@
+---
+import { Image } from "astro:assets";
+
+interface Props { content: string }
+const { content } = Astro.props;
+
+type Block =
+  | { type: "image"; src: string; alt: string; title?: string }
+  | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "blockquote"; text: string }
+  | { type: "paragraph"; text: string };
+
+function parseMarkdownBlocks(content: string): Block[] {
+  const lines = content.split("\n");
+  const blocks: Block[] = [];
+  let currentList: string[] | null = null;
+
+  const flushList = () => {
+    if (currentList && currentList.length > 0) {
+      blocks.push({ type: "list", items: currentList });
+      currentList = null;
+    }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) { flushList(); continue; }
+
+    // Image: ![alt](src "title") or ![alt](src)
+    const imageMatch = line.match(/^!\[(.*?)\]\((.*?)(?:\s+"(.*?)")?\)$/);
+    if (imageMatch) {
+      flushList();
+      blocks.push({ type: "image", alt: imageMatch[1] || "", src: imageMatch[2] || "", title: imageMatch[3] || undefined });
+      continue;
+    }
+    if (line.startsWith("## ")) { flushList(); blocks.push({ type: "h2", text: line.replace(/^##\s+/, "") }); continue; }
+    if (line.startsWith("### ")) { flushList(); blocks.push({ type: "h3", text: line.replace(/^###\s+/, "") }); continue; }
+    if (line.startsWith("> ")) { flushList(); blocks.push({ type: "blockquote", text: line.replace(/^>\s+/, "") }); continue; }
+
+    const listMatch = line.match(/^[-*]\s+(.*)/);
+    if (listMatch) {
+      if (!currentList) currentList = [];
+      currentList.push(listMatch[1]);
+      continue;
+    }
+
+    flushList();
+    blocks.push({ type: "paragraph", text: line });
+  }
+
+  flushList();
+  return blocks;
+}
+
+type Inline = { kind: "text"; text: string } | { kind: "bold"; text: string } | { kind: "link"; text: string; href: string };
+
+// Inline renderer (supports **bold**, [link](url))
+function parseInline(text: string): Inline[] {
+  return text.split(/(\*\*.*?\*\*|\[.*?\]\(.*?\))/g).map((part): Inline => {
+    if (part.startsWith("**") && part.endsWith("**")) return { kind: "bold", text: part.slice(2, -2) };
+    const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
+    if (linkMatch) return { kind: "link", text: linkMatch[1], href: linkMatch[2] };
+    return { kind: "text", text: part };
+  });
+}
+
+const blocks = parseMarkdownBlocks(content);
+---
+<div class="blog-markdown-body space-y-6 text-stone-800">
+  {blocks.map((block) => {
+    const inline = block.type === "image" || block.type === "list" ? [] : parseInline(block.text);
+    return (
+      <>
+        {block.type === "image" && (
+          <figure class="my-8 overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 shadow-md">
+            <div class="relative aspect-[16/9] w-full overflow-hidden bg-stone-100">
+              <Image widths={[320, 640, 1024, 1600]} quality={75} src={block.src} alt={block.alt} width={1600} height={900} sizes="(max-width: 768px) 100vw, 800px" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 hover:scale-105" />
+            </div>
+            {(block.title || block.alt) && (
+              <figcaption class="border-t border-stone-200/70 bg-white px-5 py-3 text-center text-xs font-semibold text-stone-600">📷 {block.title || block.alt}</figcaption>
+            )}
+          </figure>
+        )}
+        {block.type === "h2" && (
+          <h2 class="mt-12 mb-4 text-2xl font-bold leading-tight text-stone-950 md:text-3xl">{inline.map((p) => p.kind === "bold" ? <strong class="font-bold text-stone-900">{p.text}</strong> : p.kind === "link" ? <a href={p.href} class="font-semibold text-emerald-700 underline hover:text-emerald-900">{p.text}</a> : p.text)}</h2>
+        )}
+        {block.type === "h3" && (
+          <h3 class="mt-8 mb-3 text-xl font-bold leading-snug text-stone-900 md:text-2xl">{inline.map((p) => p.kind === "bold" ? <strong class="font-bold text-stone-900">{p.text}</strong> : p.kind === "link" ? <a href={p.href} class="font-semibold text-emerald-700 underline hover:text-emerald-900">{p.text}</a> : p.text)}</h3>
+        )}
+        {block.type === "list" && (
+          <ul class="my-6 grid gap-3 rounded-xl border border-stone-200 bg-stone-50/80 p-5 shadow-inner">
+            {block.items.map((item) => (
+              <li class="flex items-start gap-3 text-base text-stone-700 md:text-lg">
+                <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-emerald-600"></span>
+                <div>{parseInline(item).map((p) => p.kind === "bold" ? <strong class="font-bold text-stone-900">{p.text}</strong> : p.kind === "link" ? <a href={p.href} class="font-semibold text-emerald-700 underline hover:text-emerald-900">{p.text}</a> : p.text)}</div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {block.type === "blockquote" && (
+          <blockquote class="my-6 border-l-4 border-emerald-600 bg-emerald-50/60 p-4 pl-5 font-medium italic text-emerald-950 rounded-r-xl">{inline.map((p) => p.kind === "bold" ? <strong class="font-bold text-stone-900">{p.text}</strong> : p.kind === "link" ? <a href={p.href} class="font-semibold text-emerald-700 underline hover:text-emerald-900">{p.text}</a> : p.text)}</blockquote>
+        )}
+        {block.type === "paragraph" && (
+          <p class="text-base leading-relaxed text-stone-700 md:text-lg md:leading-8">{inline.map((p) => p.kind === "bold" ? <strong class="font-bold text-stone-900">{p.text}</strong> : p.kind === "link" ? <a href={p.href} class="font-semibold text-emerald-700 underline hover:text-emerald-900">{p.text}</a> : p.text)}</p>
+        )}
+      </>
+    );
+  })}
+</div>

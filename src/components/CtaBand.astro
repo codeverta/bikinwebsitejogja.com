@@ -1,0 +1,17 @@
+---
+import { site } from "../lib/site-data";
+interface Props { title: string; body: string; label?: string }
+const { title, body, label = "Konsultasi via WhatsApp" } = Astro.props;
+---
+<section class="cta-section">
+  <div class="cta-orb cta-orb-one"></div>
+  <div class="cta-orb cta-orb-two"></div>
+  <div class="relative mx-auto max-w-3xl px-6 py-20 text-center md:py-24">
+    <h2 class="text-balance text-3xl font-extrabold tracking-[-0.03em] text-white md:text-5xl">{title}</h2>
+    <p class="mx-auto mt-5 max-w-xl text-base leading-8 text-violet-100">{body}</p>
+    <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href={site.whatsapp} class="button-white h-14 px-8 text-base">{label} <span>→</span></a>
+      <a href="/harga-paket" class="button-ghost h-14 px-8 text-base">Lihat Paket Harga</a>
+    </div>
+  </div>
+</section>
